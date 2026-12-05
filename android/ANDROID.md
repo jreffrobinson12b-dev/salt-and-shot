@@ -1,8 +1,8 @@
-# Android APK — readiness notes, batch 106
+# Android APK — readiness notes, batch 107
 
-Salt & Shot is a PWA (manifest, icons including maskable, service worker, fullscreen landscape). There are two ways to put it on a phone. Neither path is finished until Jeff adds a signing key — the bot does not create or hold one. This is a post-beta build after the private beta (batch 100). Version is `0.106.0` / `106` under the existing scheme, not `1.0.0`.
+Salt & Shot is a PWA (manifest, icons including maskable, service worker, fullscreen landscape). There are two ways to put it on a phone. Neither path is finished until Jeff adds a signing key — the bot does not create or hold one. This is a post-beta build after the private beta (batch 100). Version is `0.107.0` / `107` under the existing scheme, not `1.0.0`.
 
-Version scheme: `versionName` is `0.N.0` and `versionCode` is `N`, where N is the batch (`0.106.0` / `106` for this post-beta build). Keep TWA and the bundled APK in step after every publish.
+Version scheme: `versionName` is `0.N.0` and `versionCode` is `N`, where N is the batch (`0.107.0` / `107` for this post-beta build). Keep TWA and the bundled APK in step after every publish.
 
 ## Beta handoff — what Jeff does himself
 
@@ -13,7 +13,7 @@ The bot does not create a signing key, does not print keystore or password value
 1. Create the signing key (once), if you do not already have one.
 2. Publish `assetlinks.json` at the origin root (needed so TWA has no URL bar).
 3. Build and sideload a signed release APK; check it on a phone.
-4. Optional, at batch 106: upload the signed AAB to a Play Console internal test track.
+4. Optional, at batch 107: upload the signed AAB to a Play Console internal test track.
 
 ### 1. Signing key
 
@@ -31,7 +31,7 @@ Build a signed release APK (for sideload) and, when you are ready for Play, an A
 
 Sideload the APK onto your phone and, when you like, onto Games 2 / private-beta testers. On the phone, check:
 
-- The version name matches the batch (`0.N.0`; this post-beta build is `0.106.0`).
+- The version name matches the batch (`0.N.0`; this post-beta build is `0.107.0`).
 - It opens fullscreen and in landscape.
 - TWA has no URL bar (that needs `assetlinks.json` at the origin root).
 - The system Back button opens Pause and does not leave the voyage.
@@ -70,7 +70,7 @@ The thin shell is built with Google's Bubblewrap from `twa-manifest.json` in the
 4. `bubblewrap build` → `app-release-signed.apk` (sideload for beta) and `.aab` (Play Store).
 5. Check on a phone: opens fullscreen, landscape, no URL bar, Back opens Pause, works offline after first run.
 
-`appVersionName` / `appVersionCode` in `twa-manifest.json` should match the batch (`0.106.0` / `106` for this post-beta build).
+`appVersionName` / `appVersionCode` in `twa-manifest.json` should match the batch (`0.107.0` / `107` for this post-beta build).
 
 ## 2. Bundled WebView APK (`pirates3d/android`)
 
@@ -80,7 +80,7 @@ After each game build:
 
     cp salt-and-shot.html android/app/src/main/assets/salt-and-shot.html
 
-Keep `app/build.gradle` `versionName` / `versionCode` in step with the batch (`0.106.0` / `106` for this post-beta build). From batch 87, the system Back button opens Pause and does not leave the voyage; onPause saves and opens Pause.
+Keep `app/build.gradle` `versionName` / `versionCode` in step with the batch (`0.107.0` / `107` for this post-beta build). From batch 87, the system Back button opens Pause and does not leave the voyage; onPause saves and opens Pause.
 
 Do not create a new signing key here. If you already have a keystore, keep it private and out of git. The bot never prints keystore values and never runs `git add -A` in this folder.
 
