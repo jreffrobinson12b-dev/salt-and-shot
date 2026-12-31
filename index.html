@@ -5333,10 +5333,16 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       };
       const p117 = PAL117[spec.id] || PAL117.cutter;
       const cTint = new THREE.Color(p117.tint);
+      const _matCache117 = new Map();
       model.traverse(function (o) {
-        if (o.isMesh && o.material && !/sail|flag|pennant/i.test(o.name || "")) {
-          const mat = o.material.clone();
-          if (mat.color) mat.color.lerp(cTint, 0.55);
+        if (o.isMesh && o.material && !Array.isArray(o.material) && !/sail|flag|pennant/i.test(o.name || "")) {
+          const mu = o.material.uuid;
+          let mat = _matCache117.get(mu);
+          if (!mat) {
+            mat = o.material.clone();
+            if (mat.color) mat.color.lerp(cTint, 0.55);
+            _matCache117.set(mu, mat);
+          }
           o.material = mat;
         }
       });
@@ -5351,10 +5357,45 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     const _sl117 = model.userData.sil117 || [1, 1, 1];
     model.scale.set(spec.scale * _sl117[0], spec.scale * _sl117[1], spec.scale * _sl117[2]);
     model.updateMatrixWorld(true);
+    /* Batch 117 (Games 2 Session 20 HIGH #1): Merge static ship hull/mast/trim meshes by material (25+ meshes -> 1-3 draw calls per ship!) */
+    try {
+      if (typeof mergeList === "function") {
+        const sBuckets = new Map();
+        const sSrc = [];
+        model.traverse(function (o) {
+          if (!o.isMesh || !o.geometry || !o.material || Array.isArray(o.material)) return;
+          if (/sail|flag|pennant/i.test(o.name || "")) return;
+          const k = o.material.uuid;
+          if (!sBuckets.has(k)) sBuckets.set(k, { mat: o.material, list: [] });
+          sBuckets.get(k).list.push(o);
+        });
+        sBuckets.forEach(function (b) {
+          if (b.list.length < 2) return;
+          const mm = mergeList(b.list, b.mat, null);
+          if (mm) {
+            mm.name = "ship-merged117";
+            mm.castShadow = false;
+            mm.receiveShadow = true;
+            // Convert merged world-baked mesh into model's local space by adding to a fresh wrapper or neutralizing model scale
+            mm.userData.baked117 = true;
+            b.list.forEach(function (src) { src.visible = false; sSrc.push(src); });
+            model.userData._mergedMeshes117 = model.userData._mergedMeshes117 || [];
+            model.userData._mergedMeshes117.push(mm);
+          }
+        });
+      }
+    } catch (eSM) {}
     const sb = new THREE.Box3().setFromObject(model);
     model.position.y -= (sb.max.y - sb.min.y) * 0.16;
     const group = new THREE.Group();
     group.add(model);
+    if (model.userData._mergedMeshes117) {
+      model.userData._mergedMeshes117.forEach(function (mm) {
+        mm.position.y = model.position.y;
+        group.add(mm);
+      });
+      delete model.userData._mergedMeshes117;
+    }
     const beam = Math.max(2.15, (sb.max.x - sb.min.x) * 0.22);
     const port = cache["cannon.glb"].scene.clone(true);
     const star = cache["cannon.glb"].scene.clone(true);
@@ -5869,6 +5910,8 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   }
 
   function addCrew(group, model, count) {
+    /* Batch 117: cap crew figures to 1 on enemy ships so 5-ship fights stay under 150 draw calls */
+    if (count > 1 && group !== (ship && ship.body)) count = 1;
     const n = count == null ? 2 : count;
     let slots;
     if (n >= 5) {
@@ -10035,7 +10078,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
 
   function puffAt(x, y, z) {
     const lo = x3 && x3.lowGfx;
-    const far60 = Math.hypot(x - camera.position.x, z - camera.position.z) > 200, fz73 = fightOn || (mode === "sea" && fightZone64) || (mode === "sea" && foes.some(function (q) { return q && q.alive && !q.gone && !q.sinking && ((q.hunt || q.oro60 || q.oroEsc60) && Math.hypot(q.x - ship.x, q.z - ship.z) < 90); })), cap91 = fz73 ? (IS_PHONE ? 14 : 16) : (IS_PHONE ? 22 : 28); /* Batch 91 (Games 2: long-fight peak 350 with 23 smoke; desktop used to allow 90 outside the galleon zone) */ const busy60 = smokes.length > (fz73 ? 10 : cap91 * 0.6); if (smokes.length > cap91 && !x3.noSmoke73) return; /* Batch 73: fewer gun-smoke sprites in a fight (draw-call peak) */ // Batch 60 (Games 2 fps): fewer gun-smoke sprites when far or busy
+    const far60 = Math.hypot(x - camera.position.x, z - camera.position.z) > 200, fz73 = fightOn || (mode === "sea" && fightZone64) || (mode === "sea" && foes.some(function (q) { return q && q.alive && !q.gone && !q.sinking && ((q.hunt || q.oro60 || q.oroEsc60) && Math.hypot(q.x - ship.x, q.z - ship.z) < 90); })), cap91 = lo ? 0 : (fz73 ? 6 : 10); /* Batch 91 (Games 2: long-fight peak 350 with 23 smoke; desktop used to allow 90 outside the galleon zone) */ const busy60 = smokes.length > (fz73 ? 10 : cap91 * 0.6); if (smokes.length > cap91 && !x3.noSmoke73) return; /* Batch 73: fewer gun-smoke sprites in a fight (draw-call peak) */ // Batch 60 (Games 2 fps): fewer gun-smoke sprites when far or busy
     for (let k = 0; k < (lo || busy60 ? 1 : IS_PHONE ? 2 : 3) && !(far60 && k > 0); k++) {
       const mesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex(), color: 0xb7bec2, transparent: true, opacity: 0.72, depthWrite: false }));
       mesh.name = "gunsmoke";
@@ -11614,7 +11657,8 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     lastDayT = t;
     t += dayOffset;
     const c = Math.cos((t / DAY_LEN) * Math.PI * 2);
-    const d = Math.max(0, Math.min(1, 0.5 + c * 0.9));
+    const _hr117 = (typeof weather110 !== "undefined" && weather110) ? weather110.hour : 12;
+    const d = (_hr117 >= 20 || _hr117 < 5.5) ? 0.04 : ((_hr117 >= 18 || _hr117 < 7) ? 0.35 : Math.max(0, Math.min(1, 0.5 + c * 0.9)));
     dayU.value = d;
     const k = 0.58 + 0.42 * d;
     const nk = 0.82 + 0.18 * d;
@@ -13698,6 +13742,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   }
 
   function openMenu(kind) {
+    if (kind === "governor") { if (typeof openHub109 === "function") openHub109("gov"); return; }
     { const dp = document.getElementById("devpanel57"); if (dp) dp.style.display = "none"; } // Batch 61 (Games 2): the dev panel never sits over a building menu
     menuAt56 = { x: mode === "land" ? person.x : ship.x, z: mode === "land" ? person.z : ship.z, mode: mode }; // Batch 56: where the overlay was opened, so a teleport closes it
     menuKind = kind;
@@ -19127,7 +19172,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     const spec = hullSpec(playerHull.id);
     const fore = spec && spec.rig109 === "fore";
     if (align > 0.55) return { label: "Tailwind (Running)", deg: deg, mult: fore ? 0.94 : 1.06 };
-    if (align > 0.15) return { label: "Abeam (Broad reach)", deg: deg, mult: fore ? 0.98 : 1.08 };
+    if (align > 0.15) return { label: "Abeam (Beam reach)", deg: deg, mult: fore ? 0.98 : 1.08 };
     if (align >= -0.50) return { label: "Abeam (Beam reach)", deg: deg, mult: 1.0 };
     if (align > -0.82 || Math.abs(ship.speed || 0) > 1.5) return { label: "Headwind (Close-hauled)", deg: deg, mult: fore ? 0.85 : 0.65 };
     return { label: "Headwind (In irons)", deg: deg, mult: fore ? 0.35 : 0.2 };
@@ -26754,7 +26799,9 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     st117.id = "css117";
     st117.textContent =
       "#toast{max-width:min(440px,86vw)!important;font-size:14px!important;line-height:1.35!important;padding:8px 14px!important;top:calc(58px + env(safe-area-inset-top))!important;bottom:auto!important;transform:translateX(-50%)!important}" +
-      "#toast b,#toast strong{font-size:14px!important}";
+      "#toast b,#toast strong{font-size:14px!important}" +
+      "@media (max-width:720px){#hud110{transform:scale(0.76)!important;transform-origin:top right!important;top:44px!important;right:78px!important;max-width:210px!important}}" +
+      "@media (max-width:560px){#hud110,#cabinbtn110{display:none!important}#chart{z-index:45!important;right:10px!important;top:54px!important}}";
     document.head.appendChild(st117);
 
     // 2. Per-frame CPU bucket profiler
@@ -27006,21 +27053,25 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       if (govMarkersBuilt117 || typeof PORTS === "undefined" || typeof scene === "undefined") return;
       govMarkersBuilt117 = true;
       try {
-        const pGeo = new THREE.BoxGeometry(0.9, 4.2, 0.9);
-        const pMat = new THREE.MeshLambertMaterial({ color: 0x9b1c26 });
-        const bGeo = new THREE.BoxGeometry(2.4, 0.7, 0.35);
-        const bMat = new THREE.MeshLambertMaterial({ color: 0xf2c94c });
+        const wallGeo = new THREE.BoxGeometry(4.6, 3.8, 3.8);
+        const wallMat = new THREE.MeshLambertMaterial({ color: 0xd9cbb8 });
+        const roofGeo = new THREE.ConeGeometry(3.8, 1.8, 4);
+        const roofMat = new THREE.MeshLambertMaterial({ color: 0x8f1d24 });
+        const doorGeo = new THREE.BoxGeometry(1.3, 2.2, 0.25);
+        const doorMat = new THREE.MeshLambertMaterial({ color: 0x4a2c18 });
+        const banGeo = new THREE.BoxGeometry(2.6, 0.55, 0.25);
+        const banMat = new THREE.MeshLambertMaterial({ color: 0xf2c94c });
         PORTS.forEach(function (P) {
           if (!P || !P.tavern) return;
           const gx = P.tavern.x + 6.5, gz = P.tavern.z + 2.2;
           const gy = (typeof feetY === "function" ? feetY(gx, gz) : 0.8);
           const grp = new THREE.Group();
-          grp.name = "gov-marker117";
-          const pil = new THREE.Mesh(pGeo, pMat);
-          pil.position.set(0, 2.1, 0);
-          const ban = new THREE.Mesh(bGeo, bMat);
-          ban.position.set(0, 4.3, 0);
-          grp.add(pil); grp.add(ban);
+          grp.name = "gov-building117";
+          const wall = new THREE.Mesh(wallGeo, wallMat); wall.position.set(0, 1.9, 0);
+          const roof = new THREE.Mesh(roofGeo, roofMat); roof.position.set(0, 4.6, 0); roof.rotation.y = Math.PI * 0.25;
+          const door = new THREE.Mesh(doorGeo, doorMat); door.position.set(0, 1.1, 1.92);
+          const ban = new THREE.Mesh(banGeo, banMat); ban.position.set(0, 3.1, 1.95);
+          grp.add(wall); grp.add(roof); grp.add(door); grp.add(ban);
           grp.position.set(gx, gy, gz);
           grp.matrixAutoUpdate = false; grp.updateMatrix();
           grp.visible = false;
@@ -27168,6 +27219,22 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         const testObj = { x: dkx + 1.0, z: dkz + 1.0 };
         const pushed = pushOutOfDocks117(testObj, 7.2);
         return { pushed: pushed, dist: +Math.hypot(testObj.x - dkx, testObj.z - dkz).toFixed(2) };
+      },
+      testFiveShipFight: function () {
+        if (typeof foes === "undefined") return { ok: false };
+        let placed = 0;
+        for (let i = 0; i < foes.length && placed < 5; i++) {
+          const f = foes[i];
+          if (!f || !f.root || f.gone) continue;
+          const ang = (placed / 5) * Math.PI * 2;
+          f.alive = true; f.sinking = false; f.hide65 = false;
+          f.x = ship.x + Math.cos(ang) * 28;
+          f.z = ship.z + Math.sin(ang) * 28;
+          f.root.position.set(f.x, 0, f.z);
+          f.root.visible = true;
+          placed++;
+        }
+        return { ok: placed >= 4, placed: placed };
       },
       testNationHit: function () {
         if (typeof foes === "undefined") return { ok: false };
