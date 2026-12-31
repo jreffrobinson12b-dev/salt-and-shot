@@ -12,7 +12,7 @@
   "iconUrl": "https://jreffrobinson12b-dev.github.io/salt-and-shot/icon-512.png",
   "maskableIconUrl": "https://jreffrobinson12b-dev.github.io/salt-and-shot/icon-maskable-512.png",
   "webManifestUrl": "https://jreffrobinson12b-dev.github.io/salt-and-shot/manifest.webmanifest",
-  "appVersionName": "0.112.0",
+  "appVersionName": "0.113.0",
   "appVersionCode": 113,
   "signingKey": { "path": "./android.keystore", "alias": "saltandshot" },
   "enableNotifications": false,
