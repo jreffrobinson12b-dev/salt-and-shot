@@ -4779,7 +4779,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         "  float duskW = 1.0 - abs(uDay - 0.5) * 2.0;",
         "  col = mix(col, col * vec3(1.2, 0.93, 0.8) + vec3(0.03, 0.01, 0.0), duskW * duskW * 0.4 * (1.0 - horizon));",
         "  col += vec3(0.22, 0.3, 0.46) * clamp(sheen, 0.0, 1.0) * nightK * 0.14 * (1.0 - horizon);",
-        "  col += vec3(0.2, 0.62, 0.58) * smoothstep(0.18, 0.35, vH) * nightK * 0.22 * (1.0 - uLow);", // Batch 49: breaking crests glow faintly green at night
+        "  float swell115 = smoothstep(0.14, 0.34, vH); col = mix(col, vec3(0.06, 0.44, 0.50), swell115 * 0.16 * uDay); col += vec3(0.2, 0.62, 0.58) * swell115 * nightK * 0.22 * (1.0 - uLow);", // Batch 49: breaking crests glow faintly green at night
         "  col = mix(col, haze, horizon);",
         "  vec3 nightTint = vec3(0.55, 0.68, 1.0);",
         "  gl_FragColor = vec4(col * mix(nightTint * 0.58, vec3(1.0), uDay), 1.0);",
@@ -11788,7 +11788,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   const session58 = performance.now();
   function bugReport58() {
     let isl = "?"; try { const px = mode === "land" ? person.x : ship.x, pz = mode === "land" ? person.z : ship.z; let bd = 1e9; ISLANDS.forEach(function (q) { const d = Math.hypot(q.x - px, q.z - pz); if (d < bd) { bd = d; isl = (q.name || "island") + " " + Math.round(d) + " m"; } }); } catch (e) { /* optional */ }
-    const L = ["Salt & Shot bug report", "Build: batch 114", "Batch 109: " + line109() + ". Batch 108: " + line108() + ". Batch 107: " + line107() + ". Batch 106: " + line106() + ". Batch 105: " + line105() + ". Batch 104: " + line104() + ". Batch 103: " + line103() + ". Batch 102: " + line102() + ". Session peak " + drawPeak77 + ", fight peak " + ((peak73 && peak73.max) || 0) + (peak73 && !(peak73.max) && peak73.last ? " (last " + peak73.last + ")" : ""), "Batch 101: " + line101(), "Batch 100: " + line100(), "Batch 99: " + line99(), "Batch 98: " + line98(), "Batch 97: " + line97(), "Batch 96: " + line96(), "Batch 95: " + line95(), "Batch 94: " + line94(), "Batch 93: " + line93(), "Batch 92: " + line92(), "Batch 91: " + line91(), "Batch 90: " + line90(), "Batch 89: " + line89(), "Batch 88: " + line88(), "Batch 87: " + line87(), "Batch 86: " + line86(), "Batch 85: " + line85(), "Batch 84: " + line84(), "Batch 83: " + line83(), "Batch 82: " + line82(), "Batch 81: " + line81(), "Batch 80: " + line80(), "Batch 79: " + line79(), "Batch 78: " + line78(), "Batch 77: largest prize " + (x3.bigPrize77 || 0) + ", draw peak " + drawPeak77, "Batch 76: struck " + (x3.struck76 || 0) + ", news " + newsAgo76() + ", toasts queued " + toastQueue.length, "Batch 75: events " + (x3.fevN74 || 0) + ", " + jobsLine75() + ", galleon " + oroState75(), "News: " + (x3.fev74 || "none") + " (" + (x3.fevN74 || 0) + " so far), jobs " + JOBS56.length + ", ports greeted " + (x3.ports74 || "-"), "Graphics: " + (x3.lowGfx ? "low" : "full") + ", Boardings: " + (x3.boards71 || 0) + " (won " + (x3.boardWins71 || 0) + "), fight call cuts: " + ["noFightPx70", "noPanelHide70", "noSpr70", "noShadow70", "noFar71"].filter(function (k) { return x3[k]; }).map(function (k) { return k + " off"; }).join(", ") || "all on", "App: " + appMode66() + ", SW " + sw66.state + (sw66.ver ? " (" + sw66.ver + ")" : "") + ", " + (navigator.onLine === false ? "offline" : "online") + ", storage " + (persist66 === null ? "?" : persist66 ? "persisted" : "not persisted"), "Device: " + (navigator.deviceMemory || "?") + " GB, " + (navigator.hardwareConcurrency || "?") + " cores, heap " + (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + " MB" : "?") + ", pixel ratio " + renderer.getPixelRatio().toFixed(2) + ", perf steps " + perfState.steps + (x3 && x3.save66 ? ", Battery saver" : "") + ", crew proxies " + pxN67 + "/" + pxBuilt67 + ", flags merged " + flagsMerged67 + ", trim baked " + trimBaked68 + ", your sails " + (ship.root && ship.root.userData.sailM68 && !(x3 && x3.noYou68) ? "merged" : "separate") + ", your ship calls " + (function () { try { return shipCalls68(); } catch (e) { return "?"; } })() + ", sails merged on " + (function () { let n = 0; try { lodShips55.forEach(function (o) { if (o.userData.sailM68) n++; }); } catch (e) { /* optional */ } return n; })() + " ships" + (x3 && x3.calm ? ", reduced motion" : "") + (x3 && x3.tipsOn === false ? ", tips off" : ""), "Story: chapter IV stage " + (x3 ? (x3.sCh460 || 0) : "?") + (x3 && x3.fin66 ? ", finale paid " + x3.fin66 : "") + (x3 && x3.keep66 ? ", keepsake: " + x3.keep66 : ""), "Perf: " + lastCalls61 + " draw calls, " + Math.round(fps65) + " fps, fight peak " + peak73.max + " calls", "Session: " + Math.round((performance.now() - session64) / 60000) + " min" + (dev57 ? ", Dev used" : ", Dev not used"), "Tips seen: " + ((x3 && x3.tips64) || "").split("|").filter(Boolean).length, "Last error: " + (lastErr65 || "none"), "Story: chapter " + storyCh60() + ", Chapter IV stage " + (x3 ? x3.sCh460 || 0 : 0), "Difficulty: " + ((x3 && x3.diff) || "normal") + (slow63 < 1 ? " (QA slow motion)" : "") + (auto63 ? " (QA auto-gunner)" : ""), (function () { try { const fs = foes.filter(function (f) { return (f.oro60 || f.oroEsc60) && !f.gone; }); return fs.length ? "Galleon fight: " + fs.map(function (f) { return f.name + " " + Math.max(0, Math.round(f.hull)) + "/" + f.hullMax + (f.hunt ? " hunting" : f.held63 ? " held back" : ""); }).join(", ") : "Galleon fight: none"; } catch (e) { return "Galleon fight: ?"; } })(), "Screen: " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1).toFixed(2), "Settings: sound " + (x3 ? x3.volume : "?") + ", gfx " + (x3 && x3.lowGfx ? "low" : "normal") + (x3 && x3.assist64 ? ", aim assist" : "") + (x3 && x3.speed64 ? ", 75% speed" : "") + (x3 && x3.cb64 ? ", colour-blind" : "") + (x3 && x3.hc64 ? ", high contrast" : ""), "Last toasts: " + (toastLog64.slice(-5).join(" | ") || "none"), "Browser: " + (navigator.userAgent.match(/(Chrome|Firefox|Safari|Edg)\/[\d.]+/) || ["?"])[0] + (/Android/.test(navigator.userAgent) ? " Android" : /iPhone|iPad/.test(navigator.userAgent) ? " iOS" : ""), /* Batch 64 */ "Input: menu " + (menuOpen ? "open (" + (menuKind || "?") + ")" : "closed") + ", paused " + paused + (room57 ? ", room at counter " + !!room57.talked : ""), "Time: " + new Date().toString(), "Where: " + mode + (room57 ? " (inside " + room57.kind + ")" : "") + ", near " + isl, "Ship: " + playerHull.id + " hull " + Math.round(ship.hull) + "/" + ship.hullMax + ", crew " + x3.crew, "Gold " + ledger.gold + " \u00B7 XP " + x3.xp + " \u00B7 " + DIFF_WORD[x3.diff] + (dev57 ? " \u00B7 DEV MODE" : ""), "Frame rate about " + (fpsV54 || Math.round(1000 / Math.max(1, fps48.iv))) + " fps, draw calls " + (lastCalls61 || renderer.info.render.calls || "?") + " (fight peak " + Math.max(peak73.max, peak73.last || 0) + ")" + ", smoke " + smokes.length + ", shots " + shots.length + ", foes " + foes.filter(function (f) { return f.alive; }).length + (god57 ? ", god mode" : ""), "Screen " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1) + " (drawing at " + renderer.getPixelRatio() + ", shadows " + (renderer.shadowMap.enabled ? sun.shadow.mapSize.x : "off") + ", " + shadowCut60 + " small casters off)" + ", graphics " + (x3.lowGfx ? "low" : "full"), "Siege: " + (siege54 ? PORTS[siege54.i].name + ", " + siege54.foes.filter(function (f) { return f.alive && !f.sinking; }).length + " guards" : "none"), "Dev: " + (dev57 ? "on" + (god57 ? ", god" : "") + (rich57 ? ", gold" : "") : "off"), "Story: chapter III stage " + (x3.sSpy59 || 0) + ", widow " + (x3.sWidow59 || 0) + ", bell " + (x3.sBell59 || 0) + ", ports taken " + ((x3.capLog59 || []).length), "Jobs: " + (function () { try { return Object.keys(jobs56()).join(", ") || "none"; } catch (e) { return "?"; } })(), "Last dodges: " + dodgeLog56.slice(-3).map(function (d) { return d.k + (d.ok ? " dodged" : " hit"); }).join(", "), "Save size: " + (function () { try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += (localStorage.getItem(k) || "").length; } return Math.round(n / 1024) + " KB"; } catch (e) { return "?"; } })(), "Device: " + navigator.userAgent, "What happened: "]; /* Batch 58: jobs, dodges, save size */
+    const L = ["Salt & Shot bug report", "Build: batch 115", "Batch 109: " + line109() + ". Batch 108: " + line108() + ". Batch 107: " + line107() + ". Batch 106: " + line106() + ". Batch 105: " + line105() + ". Batch 104: " + line104() + ". Batch 103: " + line103() + ". Batch 102: " + line102() + ". Session peak " + drawPeak77 + ", fight peak " + ((peak73 && peak73.max) || 0) + (peak73 && !(peak73.max) && peak73.last ? " (last " + peak73.last + ")" : ""), "Batch 101: " + line101(), "Batch 100: " + line100(), "Batch 99: " + line99(), "Batch 98: " + line98(), "Batch 97: " + line97(), "Batch 96: " + line96(), "Batch 95: " + line95(), "Batch 94: " + line94(), "Batch 93: " + line93(), "Batch 92: " + line92(), "Batch 91: " + line91(), "Batch 90: " + line90(), "Batch 89: " + line89(), "Batch 88: " + line88(), "Batch 87: " + line87(), "Batch 86: " + line86(), "Batch 85: " + line85(), "Batch 84: " + line84(), "Batch 83: " + line83(), "Batch 82: " + line82(), "Batch 81: " + line81(), "Batch 80: " + line80(), "Batch 79: " + line79(), "Batch 78: " + line78(), "Batch 77: largest prize " + (x3.bigPrize77 || 0) + ", draw peak " + drawPeak77, "Batch 76: struck " + (x3.struck76 || 0) + ", news " + newsAgo76() + ", toasts queued " + toastQueue.length, "Batch 75: events " + (x3.fevN74 || 0) + ", " + jobsLine75() + ", galleon " + oroState75(), "News: " + (x3.fev74 || "none") + " (" + (x3.fevN74 || 0) + " so far), jobs " + JOBS56.length + ", ports greeted " + (x3.ports74 || "-"), "Graphics: " + (x3.lowGfx ? "low" : "full") + ", Boardings: " + (x3.boards71 || 0) + " (won " + (x3.boardWins71 || 0) + "), fight call cuts: " + ["noFightPx70", "noPanelHide70", "noSpr70", "noShadow70", "noFar71"].filter(function (k) { return x3[k]; }).map(function (k) { return k + " off"; }).join(", ") || "all on", "App: " + appMode66() + ", SW " + sw66.state + (sw66.ver ? " (" + sw66.ver + ")" : "") + ", " + (navigator.onLine === false ? "offline" : "online") + ", storage " + (persist66 === null ? "?" : persist66 ? "persisted" : "not persisted"), "Device: " + (navigator.deviceMemory || "?") + " GB, " + (navigator.hardwareConcurrency || "?") + " cores, heap " + (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + " MB" : "?") + ", pixel ratio " + renderer.getPixelRatio().toFixed(2) + ", perf steps " + perfState.steps + (x3 && x3.save66 ? ", Battery saver" : "") + ", crew proxies " + pxN67 + "/" + pxBuilt67 + ", flags merged " + flagsMerged67 + ", trim baked " + trimBaked68 + ", your sails " + (ship.root && ship.root.userData.sailM68 && !(x3 && x3.noYou68) ? "merged" : "separate") + ", your ship calls " + (function () { try { return shipCalls68(); } catch (e) { return "?"; } })() + ", sails merged on " + (function () { let n = 0; try { lodShips55.forEach(function (o) { if (o.userData.sailM68) n++; }); } catch (e) { /* optional */ } return n; })() + " ships" + (x3 && x3.calm ? ", reduced motion" : "") + (x3 && x3.tipsOn === false ? ", tips off" : ""), "Story: chapter IV stage " + (x3 ? (x3.sCh460 || 0) : "?") + (x3 && x3.fin66 ? ", finale paid " + x3.fin66 : "") + (x3 && x3.keep66 ? ", keepsake: " + x3.keep66 : ""), "Perf: " + lastCalls61 + " draw calls, " + Math.round(fps65) + " fps, fight peak " + peak73.max + " calls", "Session: " + Math.round((performance.now() - session64) / 60000) + " min" + (dev57 ? ", Dev used" : ", Dev not used"), "Tips seen: " + ((x3 && x3.tips64) || "").split("|").filter(Boolean).length, "Last error: " + (lastErr65 || "none"), "Story: chapter " + storyCh60() + ", Chapter IV stage " + (x3 ? x3.sCh460 || 0 : 0), "Difficulty: " + ((x3 && x3.diff) || "normal") + (slow63 < 1 ? " (QA slow motion)" : "") + (auto63 ? " (QA auto-gunner)" : ""), (function () { try { const fs = foes.filter(function (f) { return (f.oro60 || f.oroEsc60) && !f.gone; }); return fs.length ? "Galleon fight: " + fs.map(function (f) { return f.name + " " + Math.max(0, Math.round(f.hull)) + "/" + f.hullMax + (f.hunt ? " hunting" : f.held63 ? " held back" : ""); }).join(", ") : "Galleon fight: none"; } catch (e) { return "Galleon fight: ?"; } })(), "Screen: " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1).toFixed(2), "Settings: sound " + (x3 ? x3.volume : "?") + ", gfx " + (x3 && x3.lowGfx ? "low" : "normal") + (x3 && x3.assist64 ? ", aim assist" : "") + (x3 && x3.speed64 ? ", 75% speed" : "") + (x3 && x3.cb64 ? ", colour-blind" : "") + (x3 && x3.hc64 ? ", high contrast" : ""), "Last toasts: " + (toastLog64.slice(-5).join(" | ") || "none"), "Browser: " + (navigator.userAgent.match(/(Chrome|Firefox|Safari|Edg)\/[\d.]+/) || ["?"])[0] + (/Android/.test(navigator.userAgent) ? " Android" : /iPhone|iPad/.test(navigator.userAgent) ? " iOS" : ""), /* Batch 64 */ "Input: menu " + (menuOpen ? "open (" + (menuKind || "?") + ")" : "closed") + ", paused " + paused + (room57 ? ", room at counter " + !!room57.talked : ""), "Time: " + new Date().toString(), "Where: " + mode + (room57 ? " (inside " + room57.kind + ")" : "") + ", near " + isl, "Ship: " + playerHull.id + " hull " + Math.round(ship.hull) + "/" + ship.hullMax + ", crew " + x3.crew, "Gold " + ledger.gold + " \u00B7 XP " + x3.xp + " \u00B7 " + DIFF_WORD[x3.diff] + (dev57 ? " \u00B7 DEV MODE" : ""), "Frame rate about " + (fpsV54 || Math.round(1000 / Math.max(1, fps48.iv))) + " fps, draw calls " + (lastCalls61 || renderer.info.render.calls || "?") + " (fight peak " + Math.max(peak73.max, peak73.last || 0) + ")" + ", smoke " + smokes.length + ", shots " + shots.length + ", foes " + foes.filter(function (f) { return f.alive; }).length + (god57 ? ", god mode" : ""), "Screen " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1) + " (drawing at " + renderer.getPixelRatio() + ", shadows " + (renderer.shadowMap.enabled ? sun.shadow.mapSize.x : "off") + ", " + shadowCut60 + " small casters off)" + ", graphics " + (x3.lowGfx ? "low" : "full"), "Siege: " + (siege54 ? PORTS[siege54.i].name + ", " + siege54.foes.filter(function (f) { return f.alive && !f.sinking; }).length + " guards" : "none"), "Dev: " + (dev57 ? "on" + (god57 ? ", god" : "") + (rich57 ? ", gold" : "") : "off"), "Story: chapter III stage " + (x3.sSpy59 || 0) + ", widow " + (x3.sWidow59 || 0) + ", bell " + (x3.sBell59 || 0) + ", ports taken " + ((x3.capLog59 || []).length), "Jobs: " + (function () { try { return Object.keys(jobs56()).join(", ") || "none"; } catch (e) { return "?"; } })(), "Last dodges: " + dodgeLog56.slice(-3).map(function (d) { return d.k + (d.ok ? " dodged" : " hit"); }).join(", "), "Save size: " + (function () { try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += (localStorage.getItem(k) || "").length; } return Math.round(n / 1024) + " KB"; } catch (e) { return "?"; } })(), "Device: " + navigator.userAgent, "What happened: "]; /* Batch 58: jobs, dodges, save size */
     try { const r99 = rangeInfo99(); const bits = []; if (r99.target && r99.td < 1e8) bits.push(r99.target.name + " " + Math.round(r99.td) + " yd"); if (r99.large && r99.large !== r99.target && r99.ld < 1e8) bits.push("nearest large " + r99.large.name + " " + Math.round(r99.ld) + " yd"); L.splice(2, 0, "Range: " + (bits.join(", ") || "none")); } catch (eR99) { /* optional */ }
     const txt = L.join("\n"); bugText58 = txt;
     const done = function () { say("Bug report copied. Paste it into your message and add what happened.", 3); toast("Bug report copied to the clipboard.", "Beta"); sfx64("ok"); /* Batch 64: also a toast, visible above Settings */ };
@@ -11859,19 +11859,19 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     box.appendChild(setRow("Export save (code or file)", function () { showExport47(); }));
     box.appendChild(setRow("Import save", function () { showImport47(); }));
     box.appendChild(setRow("Copy a bug report / feedback (beta)", function () { bugReport58(); }));
-    { const bv = document.createElement("div"); bv.id = "betanote69"; bv.style.cssText = "grid-column:1/-1;font-size:12px;opacity:.8;text-align:center"; bv.textContent = "Version: batch 114 \u00B7 Salt & Shot"; box.appendChild(bv); } /* Batch 69 */
+    { const bv = document.createElement("div"); bv.id = "betanote69"; bv.style.cssText = "grid-column:1/-1;font-size:12px;opacity:.8;text-align:center"; bv.textContent = "Version: batch 115 \u00B7 Salt & Shot"; box.appendChild(bv); } /* Batch 69 */
     box.appendChild(setRow("Help", function () { showHelp76(); })); /* Batch 76 */
     box.appendChild(setRow("Credits", showCredits));
     box.appendChild(setRow(pauseKind === "pause" ? "Resume" : "Close", closeSettings));
     const ver = document.createElement("div");
     ver.id = "setver";
-    ver.textContent = "Version: batch 114";
+    ver.textContent = "Version: batch 115";
     ver.title = "Batch 108"; { const as64 = [x3.assist64 ? "aim assist" : "", x3.speed64 ? "75% speed" : "", x3.cb64 ? "colour-blind bars" : ""].filter(Boolean); if (as64.length) ver.textContent += " \u00B7 assists: " + as64.join(", "); } /* Batch 64 */ ver.textContent += " \u00B7 played " + Math.max(1, Math.round((performance.now() - session58) / 60000)) + " min this session" + (x3 && x3.dodged53 ? " \u00B7 " + x3.dodged53 + " blows dodged" : "") + (x3 && x3.sDinner === 3 ? " \u00B7 Chapter III " + ((x3.sSpy59 || 0) >= 6 ? "done" : "under way") : "") + (x3 && x3.capLog59 && x3.capLog59.length ? " \u00B7 " + x3.capLog59.length + " port" + (x3.capLog59.length > 1 ? "s" : "") + " taken" : ""); /* Batch 58. Batch 59: story and captures */
     ver.style.cssText = "font:12px system-ui,sans-serif;opacity:.6;text-align:center;margin-top:2px";
     box.appendChild(ver);
     const bnote99 = document.createElement("div");
     bnote99.id = "betanote99";
-    bnote99.textContent = "Version: batch 114. Your voyage saves locally on this device; bug reports are only copied when you tap Copy.";
+    bnote99.textContent = "Version: batch 115. Your voyage saves locally on this device; bug reports are only copied when you tap Copy.";
     bnote99.style.cssText = "grid-column:1/-1;font:12px system-ui,sans-serif;opacity:.75;text-align:center;margin:4px 0 8px;line-height:1.35";
     box.appendChild(bnote99);
   }
@@ -13683,7 +13683,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   // Batch 57 (Jeff): walk-in tavern, market and shipyard. Each room is its own small scene, built on first entry and
   // drawn instead of the town while you are inside, so town draw calls never rise. Walk up to the keeper to open the usual menu;
   // walk back out of the door (or press Leave) to return to the street.
-  const ROOM57 = { tavern: { name: "Tavern", wall: 0x7a4424, floor: 0x4a2e1a, npc: 0x9a3a2a, keeper: "the landlord" }, shipyard: { name: "Shipyard", wall: 0x56616b, floor: 0x5a4c38, npc: 0x2f4f6f, keeper: "the shipwright" }, merchant: { name: "Market hall", wall: 0xc29a5e, floor: 0x826542, npc: 0x4f7a3a, keeper: "the trader" }, governor: { name: "Governor's Office", wall: 0xe2d8c0, floor: 0x5a1e22, npc: 0x1d3f72, keeper: "the Governor" } };
+  const ROOM57 = { tavern: { name: "Tavern", wall: 0x7a4424, floor: 0x4a2e1a, npc: 0x9a3a2a, keeper: "the landlord" }, shipyard: { name: "Shipyard", wall: 0x56616b, floor: 0x5a4c38, npc: 0x2f4f6f, keeper: "the shipwright" }, merchant: { name: "Market hall", wall: 0xc29a5e, floor: 0x826542, npc: 0x4f7a3a, keeper: "the trader" }, governor: { name: "Governor's Office", wall: 0xe2d8c0, floor: 0x5a1e22, npc: 0x1d3f72, keeper: "the Governor" }, cabin: { name: "Captain's Cabin", wall: 0x5c361c, floor: 0x3f2412, npc: 0x2c4b6e, keeper: "your First Mate" }, quarterdeck: { name: "Quarterdeck", wall: 0x3a5a78, floor: 0x6b4a2b, npc: 0x7a2b24, keeper: "the Helmsman" } };
   const roomCache57 = {};
   let room57 = null, roomFade57 = null, roomBar57 = null;
   function roomKind57(kind) { return ROOM57[kind] ? kind : null; }
@@ -13718,6 +13718,27 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       parts.wall.push(box(0.55, 3.6, 0.55, -3.6, 1.8, -2.0), box(0.55, 3.6, 0.55, 3.6, 1.8, -2.0), box(0.55, 3.6, 0.55, -3.6, 1.8, 2.0), box(0.55, 3.6, 0.55, 3.6, 1.8, 2.0)); // Marble columns
       parts.wood.push(box(3.4, 0.95, 1.1, 0, 0.48, -2.1)); // Governor's mahogany desk
       parts.glow.push(box(1.6, 0.25, 1.6, 0, 3.25, -0.4), box(2.4, 1.3, 0.05, 0, 2.3, -4.02)); // Gilded chandelier & framed sea chart
+    }
+    // Batch 115: Walkable 3D Captain's Cabin (stern gallery windows, chart table, iron sea chest, rug, officer)
+    if (kind === "cabin") {
+      lamp.color.setHex(0xffd088);
+      mats.prop.color.setHex(0x8e2428); // Persian stern rug & trim
+      mats.wood.color.setHex(0x4b2a14); // Mahogany chart table & bookshelves
+      parts.prop.push(box(3.8, 0.04, 3.0, 0, 0.02, 0.4)); // Woven cabin rug
+      parts.wood.push(box(2.8, 0.92, 1.4, 0, 0.46, -0.6)); // Central chart table
+      parts.glow.push(box(1.9, 0.05, 1.0, 0, 0.95, -0.6)); // Illuminated parchment sea chart on table
+      parts.prop.push(box(1.2, 0.75, 0.8, -3.5, 0.38, -2.4)); // Iron-bound sea chest (port)
+      parts.glow.push(box(1.8, 1.3, 0.08, -2.4, 2.1, -4.02), box(1.8, 1.3, 0.08, 0, 2.1, -4.02), box(1.8, 1.3, 0.08, 2.4, 2.1, -4.02)); // 3 glowing stern gallery windows
+      parts.glow.push(box(0.45, 0.55, 0.45, 0, 3.1, -0.6)); // Swaying brass stern lantern
+    }
+    // Batch 115: Walkable 3D Quarterdeck (open sky, ship wheel, binnacle compass, rail, cannonade mounts)
+    if (kind === "quarterdeck") {
+      sc.background = new THREE.Color(0x4a82b5);
+      lamp.color.setHex(0xfff6dc);
+      mats.prop.color.setHex(0x2e353b); // Iron cannon mounts & wheel spokes
+      parts.wood.push(box(0.35, 1.5, 0.35, 0, 0.75, -1.8), box(1.3, 1.3, 0.14, 0, 1.35, -1.62)); // Ship helm wheel & post
+      parts.glow.push(box(0.4, 0.5, 0.4, 0, 0.95, -0.9)); // Brass binnacle compass
+      parts.prop.push(box(1.4, 0.55, 0.65, -3.8, 0.45, 0.4), box(1.4, 0.55, 0.65, 3.8, 0.45, 0.4)); // Port & Stbd carronades
     }
     if (V59.pk === "salt") { for (let q = 0; q < 5; q++) parts.prop.push(box(0.7, 0.5, 0.5, -4.3, 0.25 + (q % 2) * 0.5, 0.4 + Math.floor(q / 2) * 0.8)); parts.wood.push(box(0.2, 3.4, 0.2, -2.0, 1.7, -0.6), box(0.2, 3.4, 0.2, 2.0, 1.7, -0.6)); }
     if (V59.pk === "tile") { for (let q = 0; q < 4; q++) parts.prop.push(box(1.4, 0.03, 1.4, -3.0 + q * 2.0, 0.03, -0.4)); parts.wall.push(box(0.6, 3.6, 0.6, -2.6, 1.8, -3.9), box(0.6, 3.6, 0.6, 2.6, 1.8, -3.9)); parts.glow.push(box(1.2, 1.2, 0.05, 0, 2.7, -4.03)); }
@@ -17568,9 +17589,9 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     L.push("Saves: Continue after a reload always picks the latest good save and names that voyage. Restore is only the backup from Play.");
     L.push("Hunters: a bounty hunter waits until you have made a name, or hits a first-hour starter more softly. QA alongside never greets you with a named bounty ship early on, and she keeps pace in board range.");
     L.push("Batch 108: one rule hides Fire Port and Fire Stbd while you are docked, anchored, or in a safe harbour with no hostile near. Each Fire button greys and counts down while that battery reloads. QA can spawn an enemy on the starboard beam. At 200% Chart and Log stay under the minimap while you are truly under way. The wind word stays off the map, nametags stay off the hull line, and the Captain's Tip stays off the QA pill. At 250/300% a compact quay arrow, lesson and range cue stay on screen. Stop-at-strike is ON on first load, including a continued pre-108 save.");
-    L.push("Version: batch 114"); return L; }
+    L.push("Version: batch 115"); return L; }
   window.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; const h76 = document.getElementById("help76"); if (h76) { h76.remove(); e.stopImmediatePropagation(); e.preventDefault(); } }, true); /* Batch 76: Esc closes Help first, leaves Pause open */
-  function showHelp76() { try { sfx64("page76"); } catch (e) { /* optional */ } showCard68("help76", "Help", helpLines76()); try { const h = document.getElementById("help76"); if (h) { h.style.fontSize = "16px"; h.style.lineHeight = "1.5"; h.style.padding = "16px 18px"; h.querySelectorAll("div,p,li").forEach(function (e) { if (!e.querySelector("div,p,li")) { e.style.margin = "0 0 8px"; e.style.lineHeight = "1.5"; } }); } } catch (e) { /* optional */ } /* Batch 78 (Games 2): bigger Help text, looser lines */ }
+  function showHelp76() { try { sfx64("page76"); } catch (e) { /* optional */ } showCard68("help76", "Help", helpLines76().filter(function (ln) { return /^Version: batch /i.test(ln) || !/\b(Dev|QA|Batch \d+)\b/i.test(ln); })); try { const h = document.getElementById("help76"); if (h) { h.style.fontSize = "16px"; h.style.lineHeight = "1.5"; h.style.padding = "16px 18px"; h.querySelectorAll("div,p,li").forEach(function (e) { if (!e.querySelector("div,p,li")) { e.style.margin = "0 0 8px"; e.style.lineHeight = "1.5"; } }); } } catch (e) { /* optional */ } /* Batch 78 (Games 2): bigger Help text, looser lines */ }
   function showCard68(id, title, lines) { const old = document.getElementById(id); if (old) old.remove(); const d = document.createElement("div"); d.id = id; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", title); d.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:rgba(20,26,34,.97);color:#fff;border:2px solid #ffd75a;border-radius:10px;padding:10px 14px;max-height:80vh;width:min(520px,90vw);overflow-y:auto;font:" + (document.body.classList.contains("big65") ? 18 : 14) + "px/1.4 system-ui,sans-serif"; if (document.body.classList.contains("hc64")) d.style.cssText += ";background:#000;border-color:#fff"; d.innerHTML = "<b>" + title + "</b><br>" + lines.map(function (t) { return String(t).replace(/[<>&]/g, ""); }).join("<br>") + "<br><button type='button' class='c68x' style='margin-top:8px;min-height:44px;min-width:88px'>Close</button>" + (arguments[3] ? " <button type='button' class='c69cp' style='margin-top:8px;min-height:44px;min-width:88px'>Copy</button>" : ""); document.body.appendChild(d); d.querySelector(".c68x").addEventListener("pointerdown", function (e) { e.stopPropagation(); d.remove(); }); const cp = d.querySelector(".c69cp"); if (cp) cp.addEventListener("pointerdown", function (e) { e.stopPropagation(); const txt = lines.join("\n"); try { navigator.clipboard.writeText(txt); } catch (er) { /* optional */ } window.__copied69 = txt; cp.textContent = "Copied"; }); /* Batch 69: Copy */ try { d.querySelector(".c68x").focus(); } catch (e) { /* optional */ } return d; }
   window.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; try { if (document.getElementById("confirm64") || document.getElementById("recent68") || document.getElementById("cat67")) return; const dp = document.getElementById("devpanel57"); if (dp && dp.style.display !== "none" && dp.style.display !== "") return; if (setPanel && setPanel.style.display === "flex") { closeSettings(); e.preventDefault(); e.stopImmediatePropagation(); return; } if (logPanel && logPanel.style.display === "block" && room57) { logPanel.style.display = "none"; e.preventDefault(); e.stopImmediatePropagation(); } } catch (er) { /* optional */ } }, true); /* Batch 73 (Games 2): Escape closes only the top layer (Pause or Log), not the room too */
   document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; ["recent68", "cat67"].forEach(function (id) { const c = document.getElementById(id); if (c) { c.remove(); e.stopPropagation(); } }); }, true); /* Batch 69: Esc closes the message and breakdown cards */
@@ -18900,10 +18921,10 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
 
   /* ===== BATCH 109: 2003 CARIBBEAN RPG / XBOX-ERA SYSTEMS + INSTANCING & LOD ===== */
   const OFFICER_POOL_109 = [
-    { id: "boatswain", role: "Boatswain", name: "Marta Vance", cost: 90, wage: 12, bonus: { board: 0.25, morale: 1 }, desc: "+25% boarding crew edge, steadier morale" },
-    { id: "gunner", role: "Master Gunner", name: "Gideon Pike", cost: 110, wage: 14, bonus: { reload: 0.14, acc: 0.1 }, desc: "-14% cannon reload time, tighter broadsides" },
-    { id: "navigator", role: "Navigator", name: "Soren Hale", cost: 100, wage: 13, bonus: { turn: 0.15, evade: 0.2 }, desc: "+15% rudder authority, +20% World Map evasion" },
-    { id: "quartermaster", role: "Quartermaster", name: "Nadia Crowe", cost: 95, wage: 12, bonus: { hold: 10, trade: 0.12 }, desc: "+10 hold capacity, 12% better port prices" }
+    { id: "boatswain", role: "Boatswain", name: "Marta Vance", portrait: "⚔", align: "Corsair", quip: "Give me a close broadside and a full prize hold, Captain!", cost: 90, wage: 12, bonus: { board: 0.25, morale: 1 }, desc: "+25% boarding crew edge, steadier morale" },
+    { id: "gunner", role: "Master Gunner", name: "Gideon Pike", portrait: "💣", align: "Mercenary", quip: "Keep the powder dry and the rum wet, and we will sink any flagship.", cost: 110, wage: 14, bonus: { reload: 0.14, acc: 0.1 }, desc: "-14% cannon reload time, tighter broadsides" },
+    { id: "navigator", role: "Navigator", name: "Soren Hale", portrait: "🧭", align: "Lawful", quip: "Stars never lie, Captain — though governors often do.", cost: 100, wage: 13, bonus: { turn: 0.15, evade: 0.2 }, desc: "+15% rudder authority, +20% World Map evasion" },
+    { id: "quartermaster", role: "Quartermaster", name: "Nadia Crowe", portrait: "⚖", align: "Mercenary", quip: "Every doubloon counted, every rum cask tallied.", cost: 95, wage: 12, bonus: { hold: 10, trade: 0.12 }, desc: "+10 hold capacity, 12% better port prices" }
   ];
   const BLADES_109 = [
     { id: "cutlass", name: "Iron Cutlass", cost: 0, dmg: 1, parry: 0 },
@@ -19168,7 +19189,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     const tabs = [
       ["captain", "Captain & Skills"], ["officers", "Officers (" + offs.length + "/3)"],
       ["governor", "Governor & Marque"], ["bank", "Moneylender"],
-      ["trade", "Trade Ledger"], ["shipyard", "Shipyard & Refits"], ["story", "Ashen Sovereign"]
+      ["trade", "Trade Ledger"], ["shipyard", "Shipyard & Refits"], ["story", "Ashen Sovereign"], ["journal", "Journal & Missions"]
     ];
     let h = '<div style="max-width:680px;margin:0 auto;background:rgba(14,26,38,.96);border:1px solid rgba(242,212,138,.45);border-radius:14px;padding:14px">';
     h += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b style="font-family:Palatino,Georgia,serif;font-size:20px;color:#f2d48a">Captain\'s Folio</b><span style="font-size:12px;opacity:.85">Gold: ' + ledger.gold + ' · ' + pos.label + '</span><button type="button" id="hub109close" style="height:32px;padding:0 12px">Close</button></div>';
@@ -19199,7 +19220,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       h += '<p style="margin:0 0 8px">Active Officers (' + offs.length + '/3) apply their bonuses live to sailing, gunnery, boarding, and trade.</p>';
       OFFICER_POOL_109.forEach(function (o) {
         const hired = offs.some(function (x) { return x.id === o.id; });
-        h += '<div style="border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>' + o.name + '</b> · ' + o.role + '<br><small style="opacity:.85">' + o.desc + ' (Sign: ' + o.cost + 'g)</small></div>' + (hired ? '<button type="button" data-hdism="' + o.id + '" style="height:30px;padding:0 10px">Dismiss</button>' : '<button type="button" data-hhire="' + o.id + '" style="height:30px;padding:0 10px">Hire (' + o.cost + 'g)</button>') + '</div>';
+        h += '<div style="border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;gap:10px;align-items:center"><div style="width:38px;height:38px;border-radius:50%;background:rgba(242,212,138,.16);border:1px solid #f2d48a;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">' + (o.portrait || "⚓") + '</div><div><b>' + o.name + '</b> · ' + o.role + ' <span style="font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(242,212,138,.2);color:#f2d48a">' + (o.align || "Crew") + '</span><br><small style="opacity:.9">"' + (o.quip || "") + '"</small><br><small style="opacity:.78">' + o.desc + ' (Sign: ' + o.cost + 'g)</small></div></div>' + (hired ? '<button type="button" data-hdism="' + o.id + '" style="height:30px;padding:0 10px">Dismiss</button>' : '<button type="button" data-hhire="' + o.id + '" style="height:30px;padding:0 10px">Hire (' + o.cost + 'g)</button>') + '</div>';
       });
     } else if (tab === "governor") {
       const m = (x3 && x3.marque109) || "none";
@@ -19244,6 +19265,11 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       [[18, 90, "+9% dmg · +15% reach"], [24, 160, "+18% dmg · +20% reach"], [32, 260, "+30% dmg · +25% reach"]].forEach(function (c) {
         h += '<button type="button" data-hcal="' + c[0] + ':' + c[1] + '" style="height:36px;padding:0 10px;font-size:12px"' + (cal >= c[0] ? ' disabled' : '') + '>' + c[0] + '-lb Culverins (' + c[1] + 'g) — ' + c[2] + '</button>';
       });
+      const up115 = (x3 && x3.upgrades115) || {};
+      h += '</div><br><b>Shipyard Hull Upgrades</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">';
+      [["copper", 110, "Copper Sheathing (+12% speed)"], ["oak", 140, "Reinforced Oak (+25% max hull)"], ["silk", 120, "Silk Stay-Sails (+15% upwind turn)"]].forEach(function (u) {
+        h += '<button type="button" data-hupg="' + u[0] + ':' + u[1] + '" style="height:36px;padding:0 10px;font-size:12px"' + (up115[u[0]] ? ' disabled' : '') + '>' + (up115[u[0]] ? '✓ ' : '') + u[2] + ' — ' + u[1] + 'g</button>';
+      });
       h += '</div>';
     } else if (tab === "story") {
       const act = (x3 && x3.ashen109) || 0;
@@ -19251,6 +19277,14 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       h += '<p style="margin:0 0 8px"><b>The Ashen Sovereign</b> — ' + info.title + '</p>';
       h += '<p style="margin:0 0 12px;opacity:.9">' + info.desc + '</p>';
       h += '<button type="button" id="hub109story" style="height:36px;padding:0 14px">' + (act === 0 ? 'Begin Act I: The Governor\'s Seal' : (act < 5 ? 'Advance Story Act (' + (act + 1) + '/5)' : 'Claim Final Reward')) + '</button>';
+    } else if (tab === "journal") {
+      const ql = (x3 && x3.questLog115) || [];
+      h += '<p style="margin:0 0 8px"><b>Captain\'s Journal & Branching Dialogue Missions</b></p>';
+      h += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">';
+      h += '<button type="button" data-hdlg="manifest" style="height:34px;padding:0 12px">📜 Governor\'s Sealed Manifest</button>';
+      h += '<button type="button" data-hdlg="lantern" style="height:34px;padding:0 12px">🏮 The Smuggler\'s Lantern</button>';
+      h += '<button type="button" data-hdlg="cartographer" style="height:34px;padding:0 12px">🧭 The Lost Cartographer</button>';
+      h += '</div><b>Recorded Outcomes (' + ql.length + ')</b><div style="margin-top:6px;font-size:12px;opacity:.9">' + (ql.length ? ql.map(function (it) { return '<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.12)">• <b>' + it.title + '</b>: ' + it.outcome + '</div>'; }).join("") : 'No dialogue choices logged yet — choose a mission above!') + '</div>';
     }
     h += '</div>';
     hub109.innerHTML = h;
@@ -19268,6 +19302,8 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     hub109.querySelectorAll("[data-hship]").forEach(function (b) { tap51(b, function () { const nearP = (typeof nearestPort === "function" && nearestPort() && nearestPort().d < 130); if (mode !== "land" && !nearP) { say("Dock at a port shipyard to buy a new vessel.", 2.2); return; } const parts = b.getAttribute("data-hship").split(":"); const cost = Number(parts[1]); if (ledger.gold < cost) { say("Need " + cost + " gold.", 2); return; } ledger.gold -= cost; mountPlayerHull(parts[0], parts[0][0].toUpperCase() + parts[0].slice(1)); ship.hull = ship.hullMax; if (x3) x3.crew = crewMaxFor(parts[0]); writeSave(); toast("Commissioned a new " + parts[0] + "!", "Shipyard"); openHub109("shipyard"); }); });
     hub109.querySelectorAll("[data-hcal]").forEach(function (b) { tap51(b, function () { const parts = b.getAttribute("data-hcal").split(":"); const cal = Number(parts[0]), cost = Number(parts[1]); if (ledger.gold < cost) { say("Need " + cost + " gold.", 2); return; } ledger.gold -= cost; if (x3) { x3.calibre109 = cal; x3.gunLevel = cal >= 32 ? 3 : (cal >= 24 ? 2 : 1); } writeSave(); toast("Refitted battery to " + cal + "-lb culverins (" + cost + "g charged)!", "Shipyard"); openHub109("shipyard"); }); });
     hub109.querySelectorAll("[data-hperk]").forEach(function (b) { tap51(b, function () { const id = b.getAttribute("data-hperk"); const stP = rpgState109(); if ((stP.pts || 0) <= 0) { say("Need 1 Skill Point to unlock this perk.", 2); return; } stP.pts -= 1; if (x3) { x3.perks110 = x3.perks110 || []; if (x3.perks110.indexOf(id) < 0) x3.perks110.push(id); } writeSave(); toast("Unlocked perk: " + id + "!", "Captain"); openHub109("captain"); }); });
+    hub109.querySelectorAll("[data-hupg]").forEach(function (b) { tap51(b, function () { const parts = b.getAttribute("data-hupg").split(":"); const id = parts[0], cost = Number(parts[1]); if (ledger.gold < cost) { say("Need " + cost + " gold.", 2); return; } ledger.gold -= cost; if (x3) { x3.upgrades115 = x3.upgrades115 || {}; x3.upgrades115[id] = 1; } if (id === "oak") { ship.hullMax = Math.round(ship.hullMax * 1.25); ship.hull = ship.hullMax; } writeSave(); toast("Installed shipyard upgrade: " + id + "!", "Shipyard"); openHub109("shipyard"); }); });
+    hub109.querySelectorAll("[data-hdlg]").forEach(function (b) { tap51(b, function () { hub109.style.display = "none"; if (window.__b115) window.__b115.openDialogueMission(b.getAttribute("data-hdlg")); }); });
     const sb = document.getElementById("hub109story");
     if (sb) tap51(sb, function () { const r = (window.__b110 && __b110.storyAdvance) ? __b110.storyAdvance() : advanceAshenStory109(); if (r && r.ok === false && r.why) say(r.why, 2.5); openHub109("story"); });
   }
@@ -20173,7 +20209,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         h += '<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:8px;margin-bottom:10px"><b>Ship Stores & Crew Rations</b><br>Food: <b>' + st.food110 + '</b> · Rum: <b>' + st.rum110 + '</b> · Planks: <b>' + st.planks110 + '</b> · Sailcloth: <b>' + st.sailcloth110 + '</b> · Wages Due: <b>' + st.wagesDue110 + 'g</b><br>';
         const cargoRum114 = (ledger && ledger.cargo && ledger.cargo.rum) || 0;
         h += '<div style="font-size:12px;opacity:.9;margin-top:4px">Ship Rum Rations: <b>' + (st.rum110 || 0) + '</b> · Cargo Hold Trade Rum: <b>' + cargoRum114 + ' casks</b></div>';
-        h += '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" id="payW110">Pay Wages</button><button type="button" id="dblRum110">Double Rum: ' + (st.doubleRum110 ? "ON" : "OFF") + '</button><button type="button" id="xferRum114">Move Trade Rum → Rations</button><button type="button" id="waitDawn110">Rest till Dawn</button><button type="button" id="waitNight110">Wait till Night</button><button type="button" id="muteAud110">Music/Sea Audio: ' + (st.soundMuted110 ? "Muted" : "On") + '</button></div></div>';
+        h += '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" id="payW110">Pay Wages</button><button type="button" id="dblRum110">Double Rum: ' + (st.doubleRum110 ? "ON" : "OFF") + '</button><button type="button" id="xferRum114">Move Trade Rum → Rations</button><button type="button" id="waitDawn110">Rest till Dawn</button><button type="button" id="waitNight110">Wait till Night</button><button type="button" id="walkCab115">🚶 Walk 3D Cabin</button><button type="button" id="walkQdk115">🚶 Walk Quarterdeck</button><button type="button" id="muteAud110">Music/Sea Audio: ' + (st.soundMuted110 ? "Muted" : "On") + '</button></div></div>';
         h += '<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:8px"><b>Chart Table — Fog of War</b><br>Sectors charted: <b>' + Object.keys(st.fog110).length + ' / 48</b> · Spyglass reveal radius: ' + sp.fogR + ' sectors</div>';
       } else if (view === "deck") {
         h += '<p style="margin:0 0 8px">Walk the planked quarterdeck. Speak with your hired officers to review their active ship bonuses.</p>';
@@ -20213,8 +20249,10 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       const bXfer = document.getElementById("xferRum114"); if (bXfer) tap51(bXfer, function () { const take = Math.min(5, (ledger && ledger.cargo && ledger.cargo.rum) || 0); if (take <= 0) { say("No Trade Rum casks in cargo hold.", 2); return; } ledger.cargo.rum -= take; st.rum110 = (st.rum110 || 0) + take * 4; writeSave(); toast("Moved " + take + " Trade Rum casks to Ship Rum Rations (+" + (take * 4) + ").", "Quartermaster"); openCabin110("cabin"); });
       const bDawn = document.getElementById("waitDawn110"); if (bDawn) tap51(bDawn, function () { passTime110("dawn"); openCabin110("cabin"); });
       const bNight = document.getElementById("waitNight110"); if (bNight) tap51(bNight, function () { passTime110("night"); openCabin110("cabin"); });
+      const bWC = document.getElementById("walkCab115"); if (bWC) tap51(bWC, function () { cabinModal110.style.display = "none"; if (window.__b115) window.__b115.enterCabin3D("cabin"); });
+      const bWQ = document.getElementById("walkQdk115"); if (bWQ) tap51(bWQ, function () { cabinModal110.style.display = "none"; if (window.__b115) window.__b115.enterCabin3D("quarterdeck"); });
       const bAud = document.getElementById("muteAud110"); if (bAud) tap51(bAud, function () { st.soundMuted110 = st.soundMuted110 ? 0 : 1; writeSave(); openCabin110("cabin"); });
-      const bComp = document.getElementById("commComp110"); if (bComp) tap51(bComp, function () { if (ledger.gold < 180) { say("Need 180 gold.", 2); return; } ledger.gold -= 180; addCompanion110("brig", "HMS Sea Hawk"); openCabin110("fleet"); });
+      const bComp = document.getElementById("commComp110"); if (bComp) tap51(bComp, function () { if (ledger.gold < 180) { say("Need 180 gold.", 2); return; } ledger.gold -= 180; addCompanion110("brig", "HMS Iron Tern"); openCabin110("fleet"); });
       cabinModal110.querySelectorAll("[data-swap110]").forEach(function (b) { tap51(b, function () { swapFlagship110(Number(b.getAttribute("data-swap110"))); openCabin110("fleet"); }); });
       const bSmug = document.getElementById("smugRun110"); if (bSmug) tap51(bSmug, function () { runSmuggle110((ashorePort && ashorePort.id) || "bramble", "cinnamon"); cabinModal110.style.display = "none"; });
       const bDice = document.getElementById("dice110"); if (bDice) tap51(bDice, function () { if (window.__b114 && __b114.openLiarsDice) __b114.openLiarsDice(); });
@@ -20815,7 +20853,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   (function initBatch112() {
     function ensureX3_112() {
       if (!x3) return null;
-      if (x3.ver114 !== 112) x3.ver114 = 112;
+      if (x3.ver115 !== 112) x3.ver115 = 112;
       if (!x3.econ112) x3.econ112 = {};
       if (!x3.chains112) x3.chains112 = { bullion: 0, charter: 0, pact: 0 };
       if (x3.waypoint112 == null) x3.waypoint112 = "";
@@ -21014,7 +21052,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
 
     window.__b112 = {
       android: function () { return "0.112.0"; },
-      ver: function () { return { ver114: (ensureX3_112() || {}).ver114, ver111: x3 && x3.ver111 }; },
+      ver: function () { return { ver115: (ensureX3_112() || {}).ver115, ver111: x3 && x3.ver111 }; },
       physics: function () { return WEIGHT_112[playerHull ? playerHull.id : "cutter"] || WEIGHT_112.cutter; },
       priceOf: function (pid, gid) { return priceOf112(pid, gid); },
       tradeGood: function (pid, gid, dir, qty) { return tradeGood112(pid, gid, dir, qty); },
@@ -24581,7 +24619,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         tapBoth47(rb, function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } const now = performance.now(); if (!armedR || now - armedR > 60000) { armedR = now; rb.textContent = "Restore the backed-up voyage? Tap again"; return; } try { const cur = localStorage.getItem(SAVE_KEY); localStorage.setItem(SAVE_KEY, bk); if (cur) localStorage.setItem(SAVE_KEY + "-before-new", cur); else localStorage.removeItem(SAVE_KEY + "-before-new"); } catch (err) { return; } importReload47 = true; location.reload(); }); boot.appendChild(rb); } }
     const tv = document.createElement("div");
     tv.id = "titlever";
-    tv.textContent = "Version: batch 114";
+    tv.textContent = "Version: batch 115";
     // Batch 50: the version sits in the bottom-right corner of the screen, so a long tip or a short screen can never push it out of view.
     tv.style.cssText = "position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));font-size:11px;opacity:.55;pointer-events:none;z-index:2";
     boot.appendChild(tv);
@@ -26104,7 +26142,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       ship.x = 0; ship.z = 220; ship.heading = 0; ship.speed = 0; sail = 0;
       try { tod = 0.5; } catch (eT) {}
       if (window.__b110 && window.__b110.addCompanion) {
-        if (!x3.companions110 || x3.companions110.length < 1) window.__b110.addCompanion("brig", "HMS Sea Hawk");
+        if (!x3.companions110 || x3.companions110.length < 1) window.__b110.addCompanion("brig", "HMS Iron Tern");
         if (x3.companions110.length < 2) window.__b110.addCompanion("corvette", "HMS Defiant");
       }
       syncCompanions114(0.5);
@@ -26139,6 +26177,193 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     },
     hasGovernorDoor: function () {
       return typeof doors !== "undefined" && doors.some(function (d) { return d && d.kind === "governor"; });
+    }
+  };
+
+  // =========================================================================
+  // BATCH 115: Walkable 3D Cabin/Quarterdeck, Dialogue Choice Missions,
+  //            Officer Reactions, Heavier Sailing, Anchored Siege & __b115
+  // =========================================================================
+
+  /* 1. Officer Morale Reactions to Player Dialogue Choices */
+  function reactOfficers115(choiceAlign) {
+    const offs = (typeof officersList109 === "function") ? officersList109() : [];
+    const reactions = [];
+    offs.forEach(function (o) {
+      const aligned = (o.align === choiceAlign) || (o.align === "Mercenary");
+      const delta = aligned ? 4 : -4;
+      addMorale(delta, o.name + " reaction");
+      const msg = o.name + " (" + o.align + "): " + (aligned ? "Approves! " : "Frowns at that choice. ") + '"' + (o.quip || "") + '"';
+      reactions.push({ name: o.name, align: o.align, delta: delta, msg: msg });
+    });
+    if (reactions.length) toast(reactions[0].msg, "Officer Opinion");
+    return reactions;
+  }
+
+  /* 2. Walkable 3D Cabin & Quarterdeck Controller (interactive Sea Chest, Chart Table, Officer) */
+  let cabinBar115 = null;
+  function enterCabin3D115(kind) {
+    kind = (kind === "quarterdeck") ? "quarterdeck" : "cabin";
+    try {
+      const R = buildRoom57(kind, ashorePort ? ashorePort.id : "bramble");
+      if (!R) return { ok: false };
+      const prevM115 = mode; mode = "land"; room57 = { kind: kind, R: R, x: 0, z: 2.2, yaw: Math.PI, port: ashorePort ? ashorePort.id : "bramble", fromSea115: prevM115 === "sea", prevMode115: prevM115, me: R.me };
+      if (!cabinBar115) {
+        cabinBar115 = document.createElement("div");
+        cabinBar115.id = "cabinBar115";
+        cabinBar115.style.cssText = "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(12,20,30,.92);border:2px solid #d4b15a;border-radius:12px;padding:8px 12px";
+        document.body.appendChild(cabinBar115);
+      }
+      cabinBar115.innerHTML =
+        '<button type="button" id="cbChest115" style="height:34px;padding:0 12px">💰 Sea Chest</button>' +
+        '<button type="button" id="cbChart115" style="height:34px;padding:0 12px">🗺 Chart Table</button>' +
+        '<button type="button" id="cbOff115" style="height:34px;padding:0 12px">⚓ Talk to Officer</button>' +
+        '<button type="button" id="cbExit115" style="height:34px;padding:0 12px;background:#d4b15a;color:#111;font-weight:700">🚪 Return to Helm</button>';
+      cabinBar115.style.display = "flex";
+      tap51(document.getElementById("cbChest115"), function () {
+        if (window.__b110 && window.__b110.openCabin) window.__b110.openCabin("cabin");
+      });
+      tap51(document.getElementById("cbChart115"), function () {
+        if (typeof openHub109 === "function") openHub109("journal");
+      });
+      tap51(document.getElementById("cbOff115"), function () {
+        const offs = (typeof officersList109 === "function") ? officersList109() : [];
+        const o = offs[0] || OFFICER_POOL_109[0];
+        toast(o.portrait + " " + o.name + ": \"" + o.quip + "\"", "Cabin Talk");
+      });
+      tap51(document.getElementById("cbExit115"), function () {
+        const pm = room57 && room57.prevMode115 ? room57.prevMode115 : "sea";
+        room57 = null; mode = pm;
+        cabinBar115.style.display = "none";
+      });
+      return { ok: true, kind: kind, children: R.scene ? R.scene.children.length : 0 };
+    } catch (eC115) { return { ok: false, err: String(eC115) }; }
+  }
+
+  /* 3. Dialogue-Driven Branching Choice Missions (3 Quests) */
+  const DIALOGUE_QUESTS_115 = {
+    manifest: {
+      id: "manifest", title: "The Governor's Sealed Manifest", speaker: "Governor Edmund Hale", portrait: "🏛",
+      intro: "Captain, this sealed bullion manifest must reach Salt Cay before the Spanish patrol intercepts it. How do you answer?",
+      choices: [
+        { id: "honest", label: "Deliver honestly to Salt Cay (+85g, +1 England, Lawful)", align: "Lawful", gold: 85, nation: "england", rep: 1, out: "Delivered the sealed manifest intact to Salt Cay (+85g, England +1)." },
+        { id: "smuggle", label: "Sell the manifest to smugglers (+160g, -1 England, +1 Pirates, Corsair)", align: "Corsair", gold: 160, nation: "england", rep: -1, out: "Sold Governor Hale's manifest to the Brethren (+160g, England -1)." },
+        { id: "haggle", label: "Demand hazard pay upfront (+120g, Mercenary)", align: "Mercenary", gold: 120, nation: "england", rep: 0, out: "Negotiated 120g hazard pay upfront from Governor Hale." }
+      ]
+    },
+    lantern: {
+      id: "lantern", title: "The Smuggler's Lantern", speaker: "Tavern Patron", portrait: "🏮",
+      intro: "A rum runner waits off Gull Rock with four casks of dark sugar rum. Escort her past the cutters, or tip off the garrison?",
+      choices: [
+        { id: "escort", label: "Escort the rum runner (+110g, +1 Pirates, Corsair)", align: "Corsair", gold: 110, nation: "pirates", rep: 1, out: "Escorted the rum runner safely past the patrol (+110g, Pirates +1)." },
+        { id: "tipoff", label: "Tip off the Naval Garrison (+90g, +1 England, Lawful)", align: "Lawful", gold: 90, nation: "england", rep: 1, out: "Tipped off the garrison and collected the informer fee (+90g, England +1)." },
+        { id: "seize", label: "Seize the cargo for yourself (+150g, Mercenary)", align: "Mercenary", gold: 150, nation: "pirates", rep: -1, out: "Claimed the smuggler's cargo for your own hold (+150g, Pirates -1)." }
+      ]
+    },
+    cartographer: {
+      id: "cartographer", title: "The Lost Cartographer", speaker: "Belleisle Scholar", portrait: "🧭",
+      intro: "Master Vance's charts of the uncharted coves went down near Viper Cove. Rescue him for the crown, or ransom his charts?",
+      choices: [
+        { id: "rescue", label: "Rescue him & chart the archipelago (+130g, Reveals all ports, Lawful)", align: "Lawful", gold: 130, nation: "france", rep: 1, revealPorts: true, out: "Rescued the cartographer and uncovered all Caribbean ports (+130g)." },
+        { id: "ransom", label: "Ransom his charts to the highest bidder (+190g, -1 Spain, Corsair)", align: "Corsair", gold: 190, nation: "spain", rep: -1, out: "Ransomed the rare charts on the black market (+190g, Spain -1)." }
+      ]
+    }
+  };
+
+  let dlgModal115 = null;
+  function openDialogue115(questId) {
+    const q = DIALOGUE_QUESTS_115[questId] || DIALOGUE_QUESTS_115.manifest;
+    if (!dlgModal115) {
+      dlgModal115 = document.createElement("div");
+      dlgModal115.id = "dlgModal115";
+      dlgModal115.style.cssText = "display:none;position:fixed;inset:0;z-index:96;background:rgba(6,12,18,.88);color:#f4efe2;font:14px/1.45 system-ui,sans-serif;padding:18px;box-sizing:border-box";
+      document.body.appendChild(dlgModal115);
+    }
+    let h = '<div style="max-width:480px;margin:24px auto;background:#142230;border:2px solid #d4b15a;border-radius:14px;padding:16px">';
+    h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:42px;height:42px;border-radius:50%;background:rgba(242,212,138,.18);border:1px solid #f2d48a;display:flex;align-items:center;justify-content:center;font-size:22px">' + q.portrait + '</div><div><b style="color:#f2d48a;font-size:16px">' + q.title + '</b><br><small style="opacity:.85">' + q.speaker + '</small></div></div>';
+    h += '<p style="margin:0 0 14px;opacity:.95">"' + q.intro + '"</p>';
+    h += '<div style="display:flex;flex-direction:column;gap:8px">';
+    q.choices.forEach(function (c) {
+      h += '<button type="button" data-dch="' + c.id + '" style="text-align:left;padding:10px 12px;border-radius:10px;border:1px solid rgba(242,212,138,.45);background:rgba(255,255,255,.07);color:#fff;cursor:pointer">' + c.label + '</button>';
+    });
+    h += '</div><div style="margin-top:12px;text-align:right"><button type="button" id="dlgClose115" style="height:32px;padding:0 12px">Leave</button></div></div>';
+    dlgModal115.innerHTML = h;
+    dlgModal115.style.display = "block";
+    tap51(document.getElementById("dlgClose115"), function () { dlgModal115.style.display = "none"; });
+    dlgModal115.querySelectorAll("[data-dch]").forEach(function (b) {
+      tap51(b, function () {
+        const cid = b.getAttribute("data-dch");
+        const ch = q.choices.find(function (o) { return o.id === cid; });
+        if (!ch) return;
+        ledger.gold += ch.gold;
+        if (ch.nation && standing && ch.rep) standing[ch.nation] = clamp((standing[ch.nation] || 0) + ch.rep, -2, 3);
+        if (ch.revealPorts && x3) x3.visitedPorts110 = ["bramble", "salt", "lorenzo", "belle"];
+        if (x3) {
+          x3.questLog115 = x3.questLog115 || [];
+          x3.questLog115.push({ id: q.id, title: q.title, choice: ch.id, outcome: ch.out });
+        }
+        reactOfficers115(ch.align);
+        writeSave();
+        dlgModal115.style.display = "none";
+        toast(ch.out, q.title);
+      });
+    });
+    return { ok: true, id: q.id, choices: q.choices.length };
+  }
+
+  /* 4. Heavier Sailing Physics (Class-Scaled Rudder Inertia & Speed Momentum) */
+  const INERTIA_115 = { sloop: 0.19, cutter: 0.16, brig: 0.10, corvette: 0.095, frigate: 0.068, galleon: 0.052, manowar: 0.045 };
+  function sailingPhysics115(hullId) {
+    const id = hullId || (playerHull && playerHull.id) || "cutter";
+    const up = (x3 && x3.upgrades115) || {};
+    const baseIn = INERTIA_115[id] || 0.12;
+    const turnIn = up.silk ? baseIn * 1.15 : baseIn;
+    const spdMult = up.copper ? 1.12 : 1.0;
+    return { hullId: id, turnInertia: Number(turnIn.toFixed(3)), speedMult: spdMult, mass: Number((0.18 / baseIn).toFixed(2)) };
+  }
+
+  /* 5. Anchored Siege Bombs & Grape Firing Helper */
+  function anchoredSiegeFire115(ammoKind) {
+    const ak = ammoKind || (x3 && x3.ammo110) || "bombs";
+    const maxR = ak === "grape" ? 68 : 118;
+    let tgt = null, bd = maxR;
+    for (let i = 0; i < foes.length; i++) {
+      const f = foes[i];
+      if (!f || !f.alive || f.gone || f.sinking) continue;
+      const d = Math.hypot(f.x - ship.x, f.z - ship.z);
+      if (d <= bd) { bd = d; tgt = f; }
+    }
+    if (!tgt) return { ok: false, why: "No target within " + maxR + " yd for " + ak + "." };
+    const dmg = ak === "bombs" ? 18 : 6;
+    tgt.hull = Math.max(0, tgt.hull - dmg);
+    try { puffAt(ship.x, 2.0, ship.z, 0, 0); if (window.__b114) window.__b114.splinterAt(tgt.x, 1.8, tgt.z, 4); } catch (eAF) {}
+    return { ok: true, ammo: ak, target: tgt.name, dist: Math.round(bd), dmg: dmg };
+  }
+
+  window.__b115 = {
+    version: "batch 115",
+    android: function () { return "0.115.0"; },
+    enterCabin3D: enterCabin3D115,
+    openDialogueMission: openDialogue115,
+    reactOfficers: reactOfficers115,
+    sailingPhysics: sailingPhysics115,
+    anchoredSiegeFire: anchoredSiegeFire115,
+    inspectRooms115: function () {
+      const out = {};
+      ["tavern", "shipyard", "merchant", "governor", "cabin", "quarterdeck"].forEach(function (k) {
+        const r = buildRoom57(k, "bramble");
+        out[k] = { ok: !!(r && r.scene), children: r && r.scene ? r.scene.children.length : 0 };
+      });
+      return out;
+    },
+    demoCabin3D: function () {
+      if (dlgModal115) dlgModal115.style.display = "none";
+      return enterCabin3D115("cabin");
+    },
+    demoDialogueChoice: function () {
+      if (room57 && room57.prevMode115) mode = room57.prevMode115; room57 = null;
+      if (cabinBar115) cabinBar115.style.display = "none";
+      return openDialogue115("manifest");
     }
   };
 
