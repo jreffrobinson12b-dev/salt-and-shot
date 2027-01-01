@@ -9318,7 +9318,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
 
   function removeFoeNow(foe) {
     if (foe && foe.oro60 && x3 && x3.sCh460 !== 3) { const l78 = oroLoot66(); if (l78) setTimeout(function () { say("Galleon loot:" + l78, 4.5); toast(l78.trim(), "Galleon loot"); }, 2400); } /* Batch 78 (Games 2: no loot lines on a Dev/replayed capture) */ if (foe && foe.oro60 && x3 && x3.sCh460 === 3) { x3.sCh460 = 4; x3.oroSeen60 = 0; { const l66 = oroLoot66(); if (l66) setTimeout(function () { say("Galleon loot:" + l66, 4.5); toast(l66.trim(), "Galleon loot"); }, 2400); } setTimeout(function () { say("The treasure galleon is your prize, silver and all! Bring the word to Nell Voss at Bramble.", 5); }, 600); } // Batch 61: a message for the prize path too // Batch 60: taking the treasure galleon as a prize
-    scene.remove(foe.root); disp69(foe.root); try { dropWake79(foe.wake); foe.wake = null; } catch (e) { /* optional */ } /* Batch 79: captured ships left their wake quads in the scene */
+    if (typeof x3 !== "undefined" && x3) { x3.captures147 = (x3.captures147 || 0) + 1; x3.sunk = (x3.sunk || 0) + 1; } scene.remove(foe.root); disp69(foe.root); try { dropWake79(foe.wake); foe.wake = null; } catch (e) { /* optional */ } /* Batch 79: captured ships left their wake quads in the scene */
     if (foe.warn45) { scene.remove(foe.warn45); foe.warn45.material.dispose(); foe.warn45 = null; }
     if (foe.blob45) { scene.remove(foe.blob45); foe.blob45.material.dispose(); foe.blob45 = null; }
     if (foe.lamp46) { scene.remove(foe.lamp46); foe.lamp46.material.dispose(); foe.lamp46 = null; }
@@ -11927,6 +11927,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   }
   function holdToast() { if (toastT > 0 && toastNow) { toastQueue.unshift(toastNow); toastT = 0; toastEl.style.display = "none"; toastNow = null; } }
   function showToast(line, head) {
+    if (typeof head === "number") head = "Quest";
     toastNow = head ? { line: line, head: head } : line;
     if (line && typeof line === "object") { head = line.head; line = line.line; }
     toastEl.innerHTML = "<div style='font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8'>" + (head || "Quest complete") + "</div>" + line;
@@ -12042,7 +12043,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     const _isNight119 = (_hr117 >= 20 || _hr117 < 5.5);
     const d = _isNight119 ? 0.04 : ((_hr117 >= 18 || _hr117 < 7) ? 0.35 : Math.max(0, Math.min(1, 0.5 + c * 0.9)));
     dayU.value = d;
-    if (typeof sun !== "undefined" && sun) sun.castShadow = !_isNight119 && !(x3 && x3.lowGfx) && !SOFT_GL;
+    if (typeof cullScene117 === "function") cullScene117._forceRecalc137 = true;
     if (typeof renderer !== "undefined" && renderer && renderer.shadowMap) renderer.shadowMap.enabled = !_isNight119 && !(x3 && x3.lowGfx) && !SOFT_GL && !(window.__perfGuard127);
     if (typeof landMat !== "undefined" && landMat && landMat.emissive) landMat.emissive.setRGB(0.11 * (1 - d), 0.095 * (1 - d), 0.06 * (1 - d));
     if (typeof sandMat !== "undefined" && sandMat && sandMat.emissive) sandMat.emissive.setRGB(0.14 * (1 - d), 0.12 * (1 - d), 0.075 * (1 - d));
@@ -12281,7 +12282,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   const session58 = performance.now();
   function bugReport58() {
     let isl = "?"; try { const px = mode === "land" ? person.x : ship.x, pz = mode === "land" ? person.z : ship.z; let bd = 1e9; ISLANDS.forEach(function (q) { const d = Math.hypot(q.x - px, q.z - pz); if (d < bd) { bd = d; isl = (q.name || "island") + " " + Math.round(d) + " m"; } }); } catch (e) { /* optional */ }
-    const L = ["Salt & Shot bug report", "Build: batch 146", "Batch 109: " + line109() + ". Batch 108: " + line108() + ". Batch 107: " + line107() + ". Batch 106: " + line106() + ". Batch 105: " + line105() + ". Batch 104: " + line104() + ". Batch 103: " + line103() + ". Batch 102: " + line102() + ". Session peak " + drawPeak77 + ", fight peak " + ((peak73 && peak73.max) || 0) + (peak73 && !(peak73.max) && peak73.last ? " (last " + peak73.last + ")" : ""), "Batch 101: " + line101(), "Batch 100: " + line100(), "Batch 99: " + line99(), "Batch 98: " + line98(), "Batch 97: " + line97(), "Batch 96: " + line96(), "Batch 95: " + line95(), "Batch 94: " + line94(), "Batch 93: " + line93(), "Batch 92: " + line92(), "Batch 91: " + line91(), "Batch 90: " + line90(), "Batch 89: " + line89(), "Batch 88: " + line88(), "Batch 87: " + line87(), "Batch 86: " + line86(), "Batch 85: " + line85(), "Batch 84: " + line84(), "Batch 83: " + line83(), "Batch 82: " + line82(), "Batch 81: " + line81(), "Batch 80: " + line80(), "Batch 79: " + line79(), "Batch 78: " + line78(), "Batch 77: largest prize " + (x3.bigPrize77 || 0) + ", draw peak " + drawPeak77, "Batch 76: struck " + (x3.struck76 || 0) + ", news " + newsAgo76() + ", toasts queued " + toastQueue.length, "Batch 75: events " + (x3.fevN74 || 0) + ", " + jobsLine75() + ", galleon " + oroState75(), "News: " + (x3.fev74 || "none") + " (" + (x3.fevN74 || 0) + " so far), jobs " + JOBS56.length + ", ports greeted " + (x3.ports74 || "-"), "Graphics: " + (x3.lowGfx ? "low" : "full") + ", Boardings: " + (x3.boards71 || 0) + " (won " + (x3.boardWins71 || 0) + "), fight call cuts: " + ["noFightPx70", "noPanelHide70", "noSpr70", "noShadow70", "noFar71"].filter(function (k) { return x3[k]; }).map(function (k) { return k + " off"; }).join(", ") || "all on", "App: " + appMode66() + ", SW " + sw66.state + (sw66.ver ? " (" + sw66.ver + ")" : "") + ", " + (navigator.onLine === false ? "offline" : "online") + ", storage " + (persist66 === null ? "?" : persist66 ? "persisted" : "not persisted"), "Device: " + (navigator.deviceMemory || "?") + " GB, " + (navigator.hardwareConcurrency || "?") + " cores, heap " + (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + " MB" : "?") + ", pixel ratio " + renderer.getPixelRatio().toFixed(2) + ", perf steps " + perfState.steps + (x3 && x3.save66 ? ", Battery saver" : "") + ", crew proxies " + pxN67 + "/" + pxBuilt67 + ", flags merged " + flagsMerged67 + ", trim baked " + trimBaked68 + ", your sails " + (ship.root && ship.root.userData.sailM68 && !(x3 && x3.noYou68) ? "merged" : "separate") + ", your ship calls " + (function () { try { return shipCalls68(); } catch (e) { return "?"; } })() + ", sails merged on " + (function () { let n = 0; try { lodShips55.forEach(function (o) { if (o.userData.sailM68) n++; }); } catch (e) { /* optional */ } return n; })() + " ships" + (x3 && x3.calm ? ", reduced motion" : "") + (x3 && x3.tipsOn === false ? ", tips off" : ""), "Story: chapter IV stage " + (x3 ? (x3.sCh460 || 0) : "?") + (x3 && x3.fin66 ? ", finale paid " + x3.fin66 : "") + (x3 && x3.keep66 ? ", keepsake: " + x3.keep66 : ""), "Perf: " + lastCalls61 + " draw calls, " + Math.round(fps65) + " fps, fight peak " + peak73.max + " calls", "Session: " + Math.round((performance.now() - session64) / 60000) + " min" + (dev57 ? ", Dev used" : ", Dev not used"), "Tips seen: " + ((x3 && x3.tips64) || "").split("|").filter(Boolean).length, "Last error: " + (lastErr65 || "none"), "Story: chapter " + storyCh60() + ", Chapter IV stage " + (x3 ? x3.sCh460 || 0 : 0), "Difficulty: " + ((x3 && x3.diff) || "normal") + (slow63 < 1 ? " (QA slow motion)" : "") + (auto63 ? " (QA auto-gunner)" : ""), (function () { try { const fs = foes.filter(function (f) { return (f.oro60 || f.oroEsc60) && !f.gone; }); return fs.length ? "Galleon fight: " + fs.map(function (f) { return f.name + " " + Math.max(0, Math.round(f.hull)) + "/" + f.hullMax + (f.hunt ? " hunting" : f.held63 ? " held back" : ""); }).join(", ") : "Galleon fight: none"; } catch (e) { return "Galleon fight: ?"; } })(), "Screen: " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1).toFixed(2), "Settings: sound " + (x3 ? x3.volume : "?") + ", gfx " + (x3 && x3.lowGfx ? "low" : "normal") + (x3 && x3.assist64 ? ", aim assist" : "") + (x3 && x3.speed64 ? ", 75% speed" : "") + (x3 && x3.cb64 ? ", colour-blind" : "") + (x3 && x3.hc64 ? ", high contrast" : ""), "Last toasts: " + (toastLog64.slice(-5).join(" | ") || "none"), "Browser: " + (navigator.userAgent.match(/(Chrome|Firefox|Safari|Edg)\/[\d.]+/) || ["?"])[0] + (/Android/.test(navigator.userAgent) ? " Android" : /iPhone|iPad/.test(navigator.userAgent) ? " iOS" : ""), /* Batch 64 */ "Input: menu " + (menuOpen ? "open (" + (menuKind || "?") + ")" : "closed") + ", paused " + paused + (room57 ? ", room at counter " + !!room57.talked : ""), "Time: " + new Date().toString(), "Where: " + mode + (room57 ? " (inside " + room57.kind + ")" : "") + ", near " + isl, "Ship: " + playerHull.id + " hull " + Math.round(ship.hull) + "/" + ship.hullMax + ", crew " + x3.crew, "Gold " + ledger.gold + " \u00B7 XP " + x3.xp + " \u00B7 " + DIFF_WORD[x3.diff] + (dev57 ? " \u00B7 DEV MODE" : ""), "Frame rate about " + (fpsV54 || Math.round(1000 / Math.max(1, fps48.iv))) + " fps, draw calls " + (lastCalls61 || renderer.info.render.calls || "?") + " (fight peak " + Math.max(peak73.max, peak73.last || 0) + ")" + ", smoke " + smokes.length + ", shots " + shots.length + ", foes " + foes.filter(function (f) { return f.alive; }).length + (god57 ? ", god mode" : ""), "Screen " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1) + " (drawing at " + renderer.getPixelRatio() + ", shadows " + (renderer.shadowMap.enabled ? sun.shadow.mapSize.x : "off") + ", " + shadowCut60 + " small casters off)" + ", graphics " + (x3.lowGfx ? "low" : "full"), "Siege: " + (siege54 ? PORTS[siege54.i].name + ", " + siege54.foes.filter(function (f) { return f.alive && !f.sinking; }).length + " guards" : "none"), "Dev: " + (dev57 ? "on" + (god57 ? ", god" : "") + (rich57 ? ", gold" : "") : "off"), "Story: chapter III stage " + (x3.sSpy59 || 0) + ", widow " + (x3.sWidow59 || 0) + ", bell " + (x3.sBell59 || 0) + ", ports taken " + ((x3.capLog59 || []).length), "Jobs: " + (function () { try { return Object.keys(jobs56()).join(", ") || "none"; } catch (e) { return "?"; } })(), "Last dodges: " + dodgeLog56.slice(-3).map(function (d) { return d.k + (d.ok ? " dodged" : " hit"); }).join(", "), "Save size: " + (function () { try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += (localStorage.getItem(k) || "").length; } return Math.round(n / 1024) + " KB"; } catch (e) { return "?"; } })(), "Device: " + navigator.userAgent, "What happened: "]; /* Batch 58: jobs, dodges, save size */
+    const L = ["Salt & Shot bug report", "Build: batch 147", "Batch 109: " + line109() + ". Batch 108: " + line108() + ". Batch 107: " + line107() + ". Batch 106: " + line106() + ". Batch 105: " + line105() + ". Batch 104: " + line104() + ". Batch 103: " + line103() + ". Batch 102: " + line102() + ". Session peak " + drawPeak77 + ", fight peak " + ((peak73 && peak73.max) || 0) + (peak73 && !(peak73.max) && peak73.last ? " (last " + peak73.last + ")" : ""), "Batch 101: " + line101(), "Batch 100: " + line100(), "Batch 99: " + line99(), "Batch 98: " + line98(), "Batch 97: " + line97(), "Batch 96: " + line96(), "Batch 95: " + line95(), "Batch 94: " + line94(), "Batch 93: " + line93(), "Batch 92: " + line92(), "Batch 91: " + line91(), "Batch 90: " + line90(), "Batch 89: " + line89(), "Batch 88: " + line88(), "Batch 87: " + line87(), "Batch 86: " + line86(), "Batch 85: " + line85(), "Batch 84: " + line84(), "Batch 83: " + line83(), "Batch 82: " + line82(), "Batch 81: " + line81(), "Batch 80: " + line80(), "Batch 79: " + line79(), "Batch 78: " + line78(), "Batch 77: largest prize " + (x3.bigPrize77 || 0) + ", draw peak " + drawPeak77, "Batch 76: struck " + (x3.struck76 || 0) + ", news " + newsAgo76() + ", toasts queued " + toastQueue.length, "Batch 75: events " + (x3.fevN74 || 0) + ", " + jobsLine75() + ", galleon " + oroState75(), "News: " + (x3.fev74 || "none") + " (" + (x3.fevN74 || 0) + " so far), jobs " + JOBS56.length + ", ports greeted " + (x3.ports74 || "-"), "Graphics: " + (x3.lowGfx ? "low" : "full") + ", Boardings: " + (x3.boards71 || 0) + " (won " + (x3.boardWins71 || 0) + "), fight call cuts: " + ["noFightPx70", "noPanelHide70", "noSpr70", "noShadow70", "noFar71"].filter(function (k) { return x3[k]; }).map(function (k) { return k + " off"; }).join(", ") || "all on", "App: " + appMode66() + ", SW " + sw66.state + (sw66.ver ? " (" + sw66.ver + ")" : "") + ", " + (navigator.onLine === false ? "offline" : "online") + ", storage " + (persist66 === null ? "?" : persist66 ? "persisted" : "not persisted"), "Device: " + (navigator.deviceMemory || "?") + " GB, " + (navigator.hardwareConcurrency || "?") + " cores, heap " + (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + " MB" : "?") + ", pixel ratio " + renderer.getPixelRatio().toFixed(2) + ", perf steps " + perfState.steps + (x3 && x3.save66 ? ", Battery saver" : "") + ", crew proxies " + pxN67 + "/" + pxBuilt67 + ", flags merged " + flagsMerged67 + ", trim baked " + trimBaked68 + ", your sails " + (ship.root && ship.root.userData.sailM68 && !(x3 && x3.noYou68) ? "merged" : "separate") + ", your ship calls " + (function () { try { return shipCalls68(); } catch (e) { return "?"; } })() + ", sails merged on " + (function () { let n = 0; try { lodShips55.forEach(function (o) { if (o.userData.sailM68) n++; }); } catch (e) { /* optional */ } return n; })() + " ships" + (x3 && x3.calm ? ", reduced motion" : "") + (x3 && x3.tipsOn === false ? ", tips off" : ""), "Story: chapter IV stage " + (x3 ? (x3.sCh460 || 0) : "?") + (x3 && x3.fin66 ? ", finale paid " + x3.fin66 : "") + (x3 && x3.keep66 ? ", keepsake: " + x3.keep66 : ""), "Perf: " + lastCalls61 + " draw calls, " + Math.round(fps65) + " fps, fight peak " + peak73.max + " calls", "Session: " + Math.round((performance.now() - session64) / 60000) + " min" + (dev57 ? ", Dev used" : ", Dev not used"), "Tips seen: " + ((x3 && x3.tips64) || "").split("|").filter(Boolean).length, "Last error: " + (lastErr65 || "none"), "Story: chapter " + storyCh60() + ", Chapter IV stage " + (x3 ? x3.sCh460 || 0 : 0), "Difficulty: " + ((x3 && x3.diff) || "normal") + (slow63 < 1 ? " (QA slow motion)" : "") + (auto63 ? " (QA auto-gunner)" : ""), (function () { try { const fs = foes.filter(function (f) { return (f.oro60 || f.oroEsc60) && !f.gone; }); return fs.length ? "Galleon fight: " + fs.map(function (f) { return f.name + " " + Math.max(0, Math.round(f.hull)) + "/" + f.hullMax + (f.hunt ? " hunting" : f.held63 ? " held back" : ""); }).join(", ") : "Galleon fight: none"; } catch (e) { return "Galleon fight: ?"; } })(), "Screen: " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1).toFixed(2), "Settings: sound " + (x3 ? x3.volume : "?") + ", gfx " + (x3 && x3.lowGfx ? "low" : "normal") + (x3 && x3.assist64 ? ", aim assist" : "") + (x3 && x3.speed64 ? ", 75% speed" : "") + (x3 && x3.cb64 ? ", colour-blind" : "") + (x3 && x3.hc64 ? ", high contrast" : ""), "Last toasts: " + (toastLog64.slice(-5).join(" | ") || "none"), "Browser: " + (navigator.userAgent.match(/(Chrome|Firefox|Safari|Edg)\/[\d.]+/) || ["?"])[0] + (/Android/.test(navigator.userAgent) ? " Android" : /iPhone|iPad/.test(navigator.userAgent) ? " iOS" : ""), /* Batch 64 */ "Input: menu " + (menuOpen ? "open (" + (menuKind || "?") + ")" : "closed") + ", paused " + paused + (room57 ? ", room at counter " + !!room57.talked : ""), "Time: " + new Date().toString(), "Where: " + mode + (room57 ? " (inside " + room57.kind + ")" : "") + ", near " + isl, "Ship: " + playerHull.id + " hull " + Math.round(ship.hull) + "/" + ship.hullMax + ", crew " + x3.crew, "Gold " + ledger.gold + " \u00B7 XP " + x3.xp + " \u00B7 " + DIFF_WORD[x3.diff] + (dev57 ? " \u00B7 DEV MODE" : ""), "Frame rate about " + (fpsV54 || Math.round(1000 / Math.max(1, fps48.iv))) + " fps, draw calls " + (lastCalls61 || renderer.info.render.calls || "?") + " (fight peak " + Math.max(peak73.max, peak73.last || 0) + ")" + ", smoke " + smokes.length + ", shots " + shots.length + ", foes " + foes.filter(function (f) { return f.alive; }).length + (god57 ? ", god mode" : ""), "Screen " + innerWidth + "x" + innerHeight + " @" + (window.devicePixelRatio || 1) + " (drawing at " + renderer.getPixelRatio() + ", shadows " + (renderer.shadowMap.enabled ? sun.shadow.mapSize.x : "off") + ", " + shadowCut60 + " small casters off)" + ", graphics " + (x3.lowGfx ? "low" : "full"), "Siege: " + (siege54 ? PORTS[siege54.i].name + ", " + siege54.foes.filter(function (f) { return f.alive && !f.sinking; }).length + " guards" : "none"), "Dev: " + (dev57 ? "on" + (god57 ? ", god" : "") + (rich57 ? ", gold" : "") : "off"), "Story: chapter III stage " + (x3.sSpy59 || 0) + ", widow " + (x3.sWidow59 || 0) + ", bell " + (x3.sBell59 || 0) + ", ports taken " + ((x3.capLog59 || []).length), "Jobs: " + (function () { try { return Object.keys(jobs56()).join(", ") || "none"; } catch (e) { return "?"; } })(), "Last dodges: " + dodgeLog56.slice(-3).map(function (d) { return d.k + (d.ok ? " dodged" : " hit"); }).join(", "), "Save size: " + (function () { try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += (localStorage.getItem(k) || "").length; } return Math.round(n / 1024) + " KB"; } catch (e) { return "?"; } })(), "Device: " + navigator.userAgent, "What happened: "]; /* Batch 58: jobs, dodges, save size */
     try { const r99 = rangeInfo99(); const bits = []; if (r99.target && r99.td < 1e8) bits.push(r99.target.name + " " + Math.round(r99.td) + " yd"); if (r99.large && r99.large !== r99.target && r99.ld < 1e8) bits.push("nearest large " + r99.large.name + " " + Math.round(r99.ld) + " yd"); L.splice(2, 0, "Range: " + (bits.join(", ") || "none")); } catch (eR99) { /* optional */ }
     const txt = L.join("\n"); bugText58 = txt;
     const done = function () { say("Bug report copied. Paste it into your message and add what happened.", 3); toast("Bug report copied to the clipboard.", "Beta"); sfx64("ok"); /* Batch 64: also a toast, visible above Settings */ };
@@ -12352,19 +12353,19 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     box.appendChild(setRow("Export save (code or file)", function () { showExport47(); }));
     box.appendChild(setRow("Import save", function () { showImport47(); }));
     box.appendChild(setRow("Copy a bug report / feedback (beta)", function () { bugReport58(); }));
-    { const bv = document.createElement("div"); bv.id = "betanote69"; bv.style.cssText = "grid-column:1/-1;font-size:12px;opacity:.8;text-align:center"; bv.textContent = "Version: batch 146 \u00B7 Salt & Shot"; box.appendChild(bv); } /* Batch 69 */
+    { const bv = document.createElement("div"); bv.id = "betanote69"; bv.style.cssText = "grid-column:1/-1;font-size:12px;opacity:.8;text-align:center"; bv.textContent = "Version: batch 147 \u00B7 Salt & Shot"; box.appendChild(bv); } /* Batch 69 */
     box.appendChild(setRow("Help", function () { showHelp76(); })); /* Batch 76 */
     box.appendChild(setRow("Credits", showCredits));
     box.appendChild(setRow(pauseKind === "pause" ? "Resume" : "Close", closeSettings));
     const ver = document.createElement("div");
     ver.id = "setver";
-    ver.textContent = "Version: batch 146";
+    ver.textContent = "Version: batch 147";
     ver.title = "Batch 108"; { const as64 = [x3.assist64 ? "aim assist" : "", x3.speed64 ? "75% speed" : "", x3.cb64 ? "colour-blind bars" : ""].filter(Boolean); if (as64.length) ver.textContent += " \u00B7 assists: " + as64.join(", "); } /* Batch 64 */ ver.textContent += " \u00B7 played " + Math.max(1, Math.round((performance.now() - session58) / 60000)) + " min this session" + (x3 && x3.dodged53 ? " \u00B7 " + x3.dodged53 + " blows dodged" : "") + (x3 && x3.sDinner === 3 ? " \u00B7 Chapter III " + ((x3.sSpy59 || 0) >= 6 ? "done" : "under way") : "") + (x3 && x3.capLog59 && x3.capLog59.length ? " \u00B7 " + x3.capLog59.length + " port" + (x3.capLog59.length > 1 ? "s" : "") + " taken" : ""); /* Batch 58. Batch 59: story and captures */
     ver.style.cssText = "font:12px system-ui,sans-serif;opacity:.6;text-align:center;margin-top:2px";
     box.appendChild(ver);
     const bnote99 = document.createElement("div");
     bnote99.id = "betanote99";
-    bnote99.textContent = "Version: batch 146. Your voyage saves locally on this device; bug reports are only copied when you tap Copy.";
+    bnote99.textContent = "Version: batch 147. Your voyage saves locally on this device; bug reports are only copied when you tap Copy.";
     bnote99.style.cssText = "grid-column:1/-1;font:12px system-ui,sans-serif;opacity:.75;text-align:center;margin:4px 0 8px;line-height:1.35";
     box.appendChild(bnote99);
   }
@@ -12934,6 +12935,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       person.yaw = port.spawn.yaw;
     }
     if (!onLand(person.x, person.z) || hitsBlock(person.x, person.z, 0.35)) unstick45();
+    if (port && port.id === "lorenzo") { try { const _lx = (port.harbour ? port.harbour.x : 0) - person.x, _lz = (port.harbour ? port.harbour.z : 0) - person.z; lookYaw = Math.atan2(_lx, _lz) + Math.PI; person.yaw = lookYaw; } catch (eLC) {} }
     stuckT45 = 0;
     person.group.visible = true;
     person.group.position.set(person.x, feetY(person.x, person.z), person.z);
@@ -13584,7 +13586,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   function scarceOf(good) { const id = ashorePort ? ashorePort.id : "bramble"; return (scarce[id] && scarce[id][good]) || 0; }
   function addScarce(good, n) { const id = ashorePort ? ashorePort.id : "bramble"; scarce[id] = scarce[id] || {}; scarce[id][good] = Math.max(0, (scarce[id][good] || 0) + n); }
   // Buying up a port: after 8 of one good, every 4 more add 1 gold to its price there, up to +20%.
-  function buyOf0(good) { let base = portPrices()[good].buy; if (ashorePort && marketDayGood(ashorePort.id) === good) base = Math.max(1, Math.round(base * 0.8)); return Math.max(base + Math.min(Math.floor(Math.max(0, scarceOf(good) - 8) / 4), Math.ceil(base * 0.2)), sellOf(good) + 1); }
+  function buyOf0(good) { let base = portPrices()[good].buy; if (ashorePort && marketDayGood(ashorePort.id) === good) base = Math.max(1, Math.round(base * 0.8)); if (ashorePort && window.__b146 && window.__b146.getPortRep) { const _tb = window.__b146.getPortRep(ashorePort.id === "belle" ? "belleisle" : ashorePort.id).tradeBonus || 0; if (_tb > 0) base = Math.max(1, Math.round(base * (1 - _tb * 0.5))); } return Math.max(base + Math.min(Math.floor(Math.max(0, scarceOf(good) - 8) / 4), Math.ceil(base * 0.2)), sellOf(good) + 1); }
   function easeGlut() { Object.keys(scarce).forEach(function (id) { Object.keys(scarce[id]).forEach(function (g) { if (scarce[id][g] > 0) scarce[id][g] -= 1; }); }); Object.keys(glut).forEach(function (id) { Object.keys(glut[id]).forEach(function (g) { if (glut[id][g] > 0) glut[id][g] -= 1; }); }); }
   function sellOf0(good) {
     const base = portPrices()[good].sell;
@@ -13603,6 +13605,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     const _hrSell140 = (typeof window._clockHour140 === "number") ? window._clockHour140 : ((typeof weather110 !== "undefined") ? weather110.hour : -1);
     const _isNightSell140 = ((_hrSell140 >= 20 || (_hrSell140 >= 0 && _hrSell140 < 5)) || (typeof dayT !== "undefined" && (dayT < 0.21 || dayT > 0.83))) && (good === "rum" || good === "sugar" || good === "spices" || good === "coffee");
     if (_isNightSell140) outP140 = Math.max(outP140 + 1, Math.round(outP140 * 1.15));
+    if (ashorePort && window.__b146 && window.__b146.getPortRep) { const _tb = window.__b146.getPortRep(ashorePort.id === "belle" ? "belleisle" : ashorePort.id).tradeBonus || 0; if (_tb > 0) outP140 = Math.max(outP140 + 1, Math.round(outP140 * (1 + _tb))); }
     return outP140;
   }
 
@@ -14706,7 +14709,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         const f = foes[i];
         if (!f.alive || f.sinking) continue;
         if (Math.hypot(x - f.x, z - f.z) < (f.boss ? 11 : 8)) {
-          if (s.grape && Math.hypot(ship.x - f.x, ship.z - f.z) > 16) continue;
+          if (s.grape && Math.hypot(ship.x - f.x, ship.z - f.z) > 34) continue;
           let dmg = s.dmg || 34;
           // Raking fire: a ball that travels along her length (bow or stern on) does 30% more.
           if (!s.grape && !s.chain) {
@@ -14724,7 +14727,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
           if (shotD > 45 && !s.grape) { floatText(f.x, 16, f.z, "Long shot!", "#bfe9ff"); addXp(2); }
           dmg = Math.round(dmg * cannonMul51());
           damageFoe(f, dmg);
-          say("Hit! " + f.name + " -" + dmg + (f.alive && !f.sinking ? " (" + Math.max(0, Math.round(f.hull)) + " left)." : "."), 1.4); // Batch 51 (Games 2): every hit says what it did
+          say((s.rake ? "RAKING FIRE (+30%)! " : "Hit! ") + f.name + " -" + dmg + (f.alive && !f.sinking ? " (" + Math.max(0, Math.round(f.hull)) + " left)." : "."), s.rake ? 2.2 : 1.4); // Batch 51 (Games 2): every hit says what it did
           if (f.alive && !f.sinking && f.hull < f.hullMax * 0.25 && !f.listSaid) { f.listSaid = true; say(f.name + " is listing badly. One more good broadside.", 2.5); }
           const nowS = performance.now() / 1000;
           hitStreak = (nowS - lastHitAt < 9) ? hitStreak + 1 : 1;
@@ -14808,7 +14811,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       s.mesh.position.z += s.vz * dt;
       s.life -= dt;
       s.age = (s.age || 0) + dt;
-      let hit = s.age > 0.28 && shotHits(s);
+      let hit = s.age > (s.grape ? 0.12 : 0.24) && shotHits(s);
       if (!hit && s.from === "player" && s.age > 0.28 && fortShotHit(s)) hit = true;
       if (!hit && s.from === "player" && s.age > 0.28 && skirmishShotHit(s)) hit = true;
       if (s.chain) s.mesh.rotation.z += dt * 1.8;
@@ -18561,7 +18564,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     L.push("Saves: Continue after a reload always picks the latest good save and names that voyage. Restore is only the backup from Play.");
     L.push("Hunters: a bounty hunter waits until you have made a name, or hits a first-hour starter more softly. QA alongside never greets you with a named bounty ship early on, and she keeps pace in board range.");
     L.push("Tip: one rule hides Fire Port and Fire Stbd while you are docked, anchored, or in a safe harbour with no hostile near. Each Fire button greys and counts down while that battery reloads. QA can spawn an enemy on the starboard beam. At 200% Chart and Log stay under the minimap while you are truly under way. The wind word stays off the map, nametags stay off the hull line, and the Captain's Tip stays off the QA pill. At 250/300% a compact quay arrow, lesson and range cue stay on screen. Stop-at-strike is ON on first load, including a continued pre-108 save.");
-    L.push("Version: batch 146"); return L; }
+    L.push("Version: batch 147"); return L; }
   window.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; const h76 = document.getElementById("help76"); if (h76) { h76.remove(); e.stopImmediatePropagation(); e.preventDefault(); } }, true); /* Batch 76: Esc closes Help first, leaves Pause open */
   function showHelp76() { try { sfx64("page76"); } catch (e) { /* optional */ } showCard68("help76", "Help", helpLines76().filter(function (ln) { return /^Version: batch /i.test(ln) || !/\b(Dev|QA|Batch \d+)\b/i.test(ln); })); try { const h = document.getElementById("help76"); if (h) { h.style.fontSize = "16px"; h.style.lineHeight = "1.5"; h.style.padding = "16px 18px"; h.querySelectorAll("div,p,li").forEach(function (e) { if (!e.querySelector("div,p,li")) { e.style.margin = "0 0 8px"; e.style.lineHeight = "1.5"; } }); } } catch (e) { /* optional */ } /* Batch 78 (Games 2): bigger Help text, looser lines */ }
   function showCard68(id, title, lines) { const old = document.getElementById(id); if (old) old.remove(); const d = document.createElement("div"); d.id = id; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", title); d.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:rgba(20,26,34,.97);color:#fff;border:2px solid #ffd75a;border-radius:10px;padding:10px 14px;max-height:80vh;width:min(520px,90vw);overflow-y:auto;font:" + (document.body.classList.contains("big65") ? 18 : 14) + "px/1.4 system-ui,sans-serif"; if (document.body.classList.contains("hc64")) d.style.cssText += ";background:#000;border-color:#fff"; d.innerHTML = "<b>" + title + "</b><br>" + lines.map(function (t) { return String(t).replace(/[<>&]/g, ""); }).join("<br>") + "<br><button type='button' class='c68x' style='margin-top:8px;min-height:44px;min-width:88px'>Close</button>" + (arguments[3] ? " <button type='button' class='c69cp' style='margin-top:8px;min-height:44px;min-width:88px'>Copy</button>" : ""); document.body.appendChild(d); d.querySelector(".c68x").addEventListener("pointerdown", function (e) { e.stopPropagation(); d.remove(); }); const cp = d.querySelector(".c69cp"); if (cp) cp.addEventListener("pointerdown", function (e) { e.stopPropagation(); const txt = lines.join("\n"); try { navigator.clipboard.writeText(txt); } catch (er) { /* optional */ } window.__copied69 = txt; cp.textContent = "Copied"; }); /* Batch 69: Copy */ try { d.querySelector(".c68x").focus(); } catch (e) { /* optional */ } return d; }
@@ -21658,7 +21661,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         syncHud110();
         if (mode !== "sea" || fightOn) return;
         secAcc110 += 0.2;
-        const _hubOpen146 = (function () { try { for (const _id of ["hub111","cabinpanel110","tacticsModal146","portRepModal146","bountySmuggleModal145","questsModal144","tradeBoardModal144"]) { const _e = document.getElementById(_id); if (_e && getComputedStyle(_e).display !== "none") return true; } } catch (e) {} return false; })(); if (!(typeof titleOn !== "undefined" && titleOn) && !(typeof paused !== "undefined" && paused) && !(typeof menuOpen !== "undefined" && menuOpen) && !_hubOpen146) weather110.hour = (weather110.hour + 0.008) % 24;
+        const _hubOpen146 = (function () { try { if (window._bootFreezeUntil147 && performance.now() < window._bootFreezeUntil147) return true; if (typeof cabinModal110 !== "undefined" && cabinModal110 && getComputedStyle(cabinModal110).display !== "none") return true; for (const _id of ["hub111","cabinmodal110","cabinpanel110","tacticsModal146","portRepModal146","bountySmuggleModal145","questsModal144","tradeBoardModal144","escortModal147","shipyardClassModal147","fortAssaultModal147","officersModal144","coloniesModal144","rumourModal144","fleetModal144","settings","menu"]) { const _e = document.getElementById(_id); if (_e && getComputedStyle(_e).display !== "none") return true; } const _anyM = document.querySelector("[id*=Modal],[id*=modal]"); if (_anyM && getComputedStyle(_anyM).display !== "none") return true; } catch (e) {} return false; })(); if (!(typeof titleOn !== "undefined" && titleOn) && !(typeof paused !== "undefined" && paused) && !(typeof menuOpen !== "undefined" && menuOpen) && !_hubOpen146) weather110.hour = (weather110.hour + 0.005) % 24;
         if (secAcc110 >= 1.0) {
           secAcc110 = 0;
           applySkyAndLight110();
@@ -23119,7 +23122,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
   });
   { const bb = document.getElementById("btns"); if (bb) bb.insertBefore(sides47, fireBtn); }
   polishCss.textContent += "@keyframes rel50{0%{box-shadow:0 0 0 0 rgba(255,120,90,.9)}100%{box-shadow:0 0 0 10px rgba(255,120,90,0)}}.side47.rel50{animation:rel50 .45s ease-out}";
-  polishCss.textContent += "#fps,#fps65{z-index:4;pointer-events:none;left:50%!important;right:auto!important;transform:translateX(-50%);top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}#act,#boardslot98,#boardbtn,#shipbtn47,#sailbtn,#patch47{z-index:8}#range99,#qarange99,#dockchip98,#safebadge{z-index:7}#devbtn57,#qaspawn51{z-index:8}#devbanner57{z-index:25}#logpanel,#confirm64,#help76,#recent68{z-index:80}#toast{z-index:30}/* Batch 102: fps stays off the action buttons; Dev and Range stay under Log, SUNK, NEWS and the Captain fight */";
+  polishCss.textContent += "#hailbtn118{height:36px!important;min-height:36px!important;line-height:34px!important;padding:0 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:168px!important;box-sizing:border-box!important;}#fps,#fps65,#qafps54{top:auto!important;bottom:6px!important;z-index:95!important;}#fps,#fps65{z-index:4;pointer-events:none;left:50%!important;right:auto!important;transform:translateX(-50%);top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}#act,#boardslot98,#boardbtn,#shipbtn47,#sailbtn,#patch47{z-index:8}#range99,#qarange99,#dockchip98,#safebadge{z-index:7}#devbtn57,#qaspawn51{z-index:8}#devbanner57{z-index:25}#logpanel,#confirm64,#help76,#recent68{z-index:80}#toast{z-index:30}/* Batch 102: fps stays off the action buttons; Dev and Range stay under Log, SUNK, NEWS and the Captain fight */";
   polishCss.textContent += "@media (max-height:520px){#sides47{position:relative;right:auto;bottom:auto;z-index:20;pointer-events:auto}#boardslot98{min-height:44px;min-width:96px}}@media (max-height:520px) and (max-width:620px){body.bigbtn #sides47{position:static;grid-column:1/-1}}";
   let side48T = 0;
   // Batch 49: practice fights from the title over a saved voyage are never saved; say so on screen the whole time.
@@ -23859,7 +23862,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     gfxLow.value = lo ? 1 : 0;
     renderer.shadowMap.enabled = !lo && !SOFT_GL;
     renderer.shadowMap.autoUpdate = !lo && !SOFT_GL && mode !== "land";
-    sun.castShadow = !lo && !SOFT_GL;
+    sun.castShadow = false; if (typeof cullScene117 === "function") { cullScene117._forceRecalc137 = true; try { cullScene117(); } catch (eC) {} }
     if (typeof renderer !== "undefined" && renderer) {
       const dprCap117 = lo ? 0.60 : (mode === "land" ? 0.60 : 0.66);
       renderer.setPixelRatio(Math.min(dprCap117, window.devicePixelRatio || 1));
@@ -26135,10 +26138,10 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
     // Batch 48: Play over a save keeps a backup; this brings it back.
     { let bk = null; try { bk = localStorage.getItem(SAVE_KEY + "-before-new"); } catch (e) { bk = null; }
       if (bk) { const rb = document.createElement("button"); rb.type = "button"; rb.id = "titlerestore48"; rb.textContent = "Restore the backed-up voyage"; rb.title = "This is the voyage put aside when you last tapped Play, not the Continue voyage."; rb.style.cssText = "margin:10px 0 0 8px;height:36px;font-size:14px;background:transparent;border:1px solid rgba(242,212,138,.5);color:#f2d48a;border-radius:10px;padding:0 14px"; let armedR = 0;
-        tapBoth47(rb, function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } const now = performance.now(); if (!armedR || now - armedR > 60000) { armedR = now; rb.textContent = "Restore the backed-up voyage? Tap again"; return; } if (now - armedR < 180) return; try { const freshBk = localStorage.getItem(SAVE_KEY + "-before-new") || bk; const cur = localStorage.getItem(SAVE_KEY); if (freshBk) { localStorage.setItem(SAVE_KEY, freshBk); if (cur && cur !== freshBk) localStorage.setItem(SAVE_KEY + "-before-new", cur); } } catch (err) { return; } importReload47 = true; setTimeout(function () { location.reload(); }, 50); }); boot.appendChild(rb); } }
+        tapBoth47(rb, function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } const now = performance.now(); if (!armedR || now - armedR > 60000) { armedR = now; rb.textContent = "Restore the backed-up voyage? Tap again"; return; } if (now - armedR < 180) return; try { const freshBk = localStorage.getItem(SAVE_KEY + "-before-new") || bk; const cur = localStorage.getItem(SAVE_KEY); if (freshBk) { let outBk = freshBk; try { const parsedBk = JSON.parse(freshBk); if (parsedBk && typeof parsedBk === "object") { parsedBk.savedAt = Date.now(); outBk = JSON.stringify(parsedBk); } } catch (eP) {} localStorage.setItem(SAVE_KEY, outBk); localStorage.setItem(SAVE_KEY + "-backup", outBk); localStorage.setItem(SAVE_KEY + "-backup2", outBk); try { localStorage.removeItem(SAVE_KEY + "-session"); } catch (eS) {} if (cur && cur !== freshBk) localStorage.setItem(SAVE_KEY + "-before-new", cur); } } catch (err) { return; } importReload47 = true; setTimeout(function () { location.reload(); }, 50); }); boot.appendChild(rb); } }
     const tv = document.createElement("div");
     tv.id = "titlever";
-    tv.textContent = "Version: batch 146";
+    tv.textContent = "Version: batch 147";
     // Batch 50: the version sits in the bottom-right corner of the screen, so a long tip or a short screen can never push it out of view.
     tv.style.cssText = "position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));font-size:11px;opacity:.55;pointer-events:none;z-index:2";
     boot.appendChild(tv);
@@ -28190,9 +28193,9 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       // E. Real-Time Crew Upkeep while sailing (every 45s of active sea time)
       if (mode === "sea" && !titleOn && !fightOn && Math.abs(ship.speed || 0) > 0.5) {
         _upkeepAccum116 += dt;
-        if (_upkeepAccum116 >= 45) {
+        if (_upkeepAccum116 >= 300) {
           _upkeepAccum116 = 0;
-          if (typeof window.__crewDailyTick110 === "function") window.__crewDailyTick110();
+          if (typeof x3 !== "undefined" && x3 && (x3.food110 || 0) > 0) x3.food110 = Math.max(0, x3.food110 - 1);
         }
       }
     } catch (eL116) {}
@@ -28340,9 +28343,9 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       const lo = !!(x3 && x3.lowGfx);
       const onLand = (mode === "land" && !room57);
       const npcMax = onLand ? (lo ? 14 : 22) : (lo ? 0 : 22);
-      const sprMax = onLand ? (lo ? 22 : 34) : (lo ? 56 : 82);
-      const conMax = lo ? 0 : (onLand ? 22 : 26);
-      const scnMax = onLand ? (lo ? 48 : 64) : (lo ? 105 : 145);
+      const sprMax = onLand ? (lo ? 22 : 34) : (lo ? 40 : 56);
+      const conMax = lo ? 0 : (onLand ? 22 : 22);
+      const scnMax = onLand ? (lo ? 48 : 64) : (lo ? 68 : 88);
       const _modeChg134 = (cullScene117._lm134 !== mode) || (cullScene117._llo135 !== lo); cullScene117._lm134 = mode; cullScene117._llo135 = lo;
       const _camMoved135 = cullScene117._lx135 == null || Math.hypot(cx - cullScene117._lx135, cz - cullScene117._lz135) > 3.5;
       const recalc = _modeChg134 || !!cullScene117._forceRecalc137 || ((++_cullFrame117 % 12 === 1) && _camMoved135); cullScene117._forceRecalc137 = false;
@@ -28377,6 +28380,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
           if (f.alive && !f.sinking && fd < 110) nearFoes119++;
           if (onLand) f.root.visible = false; // Ashore: hide sea foes to keep <100 draw calls!
           else if (typeof safeHarbourAt === "function" && safeHarbourAt(ship.x, ship.z) && (ship.anchored || Math.abs(ship.speed || 0) < 0.8) && fd > 80) f.root.visible = false;
+          else if (fd > 190) f.root.visible = false;
         }
       }
       if (onLand && typeof person !== "undefined" && person && person.group) {
@@ -28388,7 +28392,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
       const _hrN140 = (typeof window._clockHour140 === "number") ? window._clockHour140 : -1;
       const _nightNow140 = (_hrN140 >= 20 || (_hrN140 >= 0 && _hrN140 < 6)) || (typeof dayT !== "undefined" && (dayT < 0.22 || dayT > 0.78)) || (typeof dayU !== "undefined" && dayU && dayU.value < 0.25);
       if (typeof sun !== "undefined" && sun) {
-        const wantShad140 = !lo && !_nightNow140 && !onLand && !heavyFight119;
+        const wantShad140 = !lo && !_nightNow140 && !onLand && !heavyFight119 && nearFoes119 < 1 && inHarb129;
         if (sun.castShadow !== wantShad140) { sun.castShadow = wantShad140; if (typeof renderer !== "undefined" && renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true; }
       }
       const _heavyChg137 = (heavyFight119 !== !!cullScene117._lastHeavy137) || (lo !== !!cullScene117._lastLo137) || (_nightNow140 !== !!cullScene117._lastNight140); cullScene117._lastHeavy137 = heavyFight119; cullScene117._lastLo137 = lo; cullScene117._lastNight140 = _nightNow140; if ((recalc || _heavyChg137) && typeof scene !== "undefined") {
@@ -28404,7 +28408,8 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
         const _isNight134 = typeof dayU !== "undefined" && dayU && dayU.value < 0.25;
         const _z200_134 = (window.innerWidth || 1280) <= 720;
         const _inSiege135 = !onLand && ((typeof siege !== "undefined" && siege && siege.on) || (typeof fightOn !== "undefined" && fightOn));
-        const rad119 = onLand ? (lo ? 24 : 29) : (_isNight134 ? (lo ? 34 : 52) : ((_inSiege135 || heavyFight119 || _z200_134) ? (lo ? 34 : 40) : (docked129 ? (lo ? 46 : 58) : (inHarb129 ? (lo ? 50 : 66) : (lo ? 90 : 118)))));
+        if (_inSiege135 || (lo && heavyFight119)) { if (typeof clouds !== "undefined") for (let ci = 0; ci < clouds.length; ci++) { if (clouds[ci] && clouds[ci].o) clouds[ci].o.visible = false; } if (typeof gulls !== "undefined") for (let gi = 0; gi < gulls.length; gi++) { if (gulls[gi] && gulls[gi].o) gulls[gi].o.visible = false; } if (typeof buoys46 !== "undefined") for (let bi = 0; bi < buoys46.length; bi++) { if (buoys46[bi].m) buoys46[bi].m.visible = false; } if (typeof boats46 !== "undefined") for (let bi = 0; bi < boats46.length; bi++) { if (boats46[bi].m) boats46[bi].m.visible = false; } if (typeof dockLamps46 !== "undefined") for (let li = 0; li < dockLamps46.length; li++) { if (dockLamps46[li].g) dockLamps46[li].g.visible = false; if (dockLamps46[li].l) dockLamps46[li].l.visible = false; } }
+        const rad119 = onLand ? (lo ? 24 : 29) : (_inSiege135 ? (lo ? 24 : 30) : (_isNight134 ? (lo ? 34 : 52) : ((heavyFight119 || _z200_134) ? (lo ? 34 : 40) : (docked129 ? (lo ? 46 : 58) : (inHarb129 ? (lo ? 50 : 66) : (lo ? 52 : 66))))));
         if (onLand) {
           if (typeof buoys46 !== "undefined") for (let bi = 0; bi < buoys46.length; bi++) { if (buoys46[bi].m) buoys46[bi].m.visible = false; if (buoys46[bi].l) buoys46[bi].l.visible = false; }
           if (typeof boats46 !== "undefined") for (let bi = 0; bi < boats46.length; bi++) { if (boats46[bi].m) boats46[bi].m.visible = false; }
@@ -28412,8 +28417,8 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
           if (typeof splashes !== "undefined") for (let si = 0; si < splashes.length; si++) { if (splashes[si] && splashes[si].mesh) splashes[si].mesh.visible = false; }
           if (typeof ship !== "undefined" && ship && ship.root && ship.root.visible) { ship.root.visible = false; ship.root.userData._hidLand134 = true; }
         } else {
-          if (typeof buoys46 !== "undefined") for (let bi = 0; bi < buoys46.length; bi++) { if (buoys46[bi].m) buoys46[bi].m.visible = true; }
-          if (typeof boats46 !== "undefined") for (let bi = 0; bi < boats46.length; bi++) { if (boats46[bi].m) boats46[bi].m.visible = true; }
+          if (typeof buoys46 !== "undefined") for (let bi = 0; bi < buoys46.length; bi++) { const bm = buoys46[bi].m; if (bm) bm.visible = Math.hypot(bm.position.x - cx, bm.position.z - cz) < 95; }
+          if (typeof boats46 !== "undefined") for (let bi = 0; bi < boats46.length; bi++) { const bm = boats46[bi].m; if (bm) bm.visible = Math.hypot(bm.position.x - cx, bm.position.z - cz) < 95; }
           if (typeof ship !== "undefined" && ship && ship.root && ship.root.userData._hidLand134) { ship.root.visible = true; ship.root.userData._hidLand134 = false; }
         }
         if (!onLand && typeof ship !== "undefined" && ship && ship.root) {
@@ -28426,7 +28431,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
           if (typeof gulls !== "undefined") for (let gi = 0; gi < gulls.length; gi++) { const gl = gulls[gi]; if (gl && gl.o) gl.o.visible = Math.hypot(gl.o.position.x - cx, gl.o.position.z - cz) < 70; }
         } else {
           if (typeof clouds !== "undefined") for (let ci = 0; ci < clouds.length; ci++) { const cl = clouds[ci]; if (cl && cl.o && !cl.o.visible) cl.o.visible = true; }
-          if (typeof gulls !== "undefined") for (let gi = 0; gi < gulls.length; gi++) { const gl = gulls[gi]; if (gl && gl.o && !gl.o.visible) gl.o.visible = true; }
+          if (typeof gulls !== "undefined") for (let gi = 0; gi < gulls.length; gi++) { const gl = gulls[gi]; if (gl && gl.o) gl.o.visible = Math.hypot(gl.o.position.x - cx, gl.o.position.z - cz) < 115; }
         }
         /* Batch 140 (Games 2 S41 HIGH #2/#3): Distance-cull dockLamps46 at night (ashore <24m, sea <60m) and hide daytime lamps ashore */
         if (typeof dockLamps46 !== "undefined") {
@@ -29089,7 +29094,7 @@ window.SALT_COLORMAP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYA
           window.__crewDailyTick110();
         }
         _lastHour117 = hr;
-        if (typeof sun !== "undefined" && sun) sun.castShadow = !(hr >= 20 || hr < 5.5) && !(x3 && x3.lowGfx) && !SOFT_GL;
+        /* Batch 147: sun.castShadow is owned exclusively by cullScene117() so 100ms timer never re-enables shadows in open sea / fights / ashore */
         if ((hr >= 20 || hr < 5.5) && typeof scene !== "undefined" && scene) {
           const darkSky = new THREE.Color(0x162b46);
           if (!scene.background || scene.background.getHex() !== 0x162b46) scene.background = darkSky;
@@ -30905,7 +30910,7 @@ window.__b116 = {
         }
 
         // Keep Governor 3D building visible ONLY at current port, keep player ship never culled, and cull distant sea/ashore draw calls
-        if (typeof ship !== "undefined" && ship && ship.root) ship.root.visible = true;
+        if (typeof ship !== "undefined" && ship && ship.root) ship.root.visible = true; if (typeof foes !== "undefined" && Array.isArray(foes) && ship) { const _sx = ship.root ? ship.root.position.x : (ship.x || 0), _sz = ship.root ? ship.root.position.z : (ship.z || 0); for (let _fi = 0; _fi < foes.length; _fi++) { const _ff = foes[_fi]; if (_ff && _ff.root && !_ff.sunk) { const _fd = Math.hypot((_ff.x || _ff.root.position.x || 0) - _sx, (_ff.z || _ff.root.position.z || 0) - _sz); if (_fd >= 190) _ff.root.visible = false; } } }
         if (typeof scene !== "undefined" && scene) {
           const isLow123 = (typeof gfx !== "undefined" && gfx === "low");
           const isLand123 = (mode === "land");
@@ -30996,7 +31001,7 @@ window.__b116 = {
       if (gld >= 500) return "Merchant Prince";
       if (wins >= 2 || (x3 && x3.marque109 && x3.marque109 !== "none")) return "Bold Privateer";
       if (gld >= 150 || wins >= 1) return "Daring Buccaneer";
-      return "Unknown Sailor";
+      return "Captain";
     }
     function syncRepTitle124() {
       try {
@@ -34167,7 +34172,7 @@ window.__b116 = {
       try { localStorage.setItem("salt_captain_name", clean); } catch (e) {}
       try {
         const el = document.getElementById("repTitle124");
-        if (el) el.textContent = clean || "Unknown Sailor";
+        if (el) el.textContent = clean || "Captain";
         writeSave();
       } catch (eU) {}
       return clean;
@@ -34175,7 +34180,7 @@ window.__b116 = {
 
     function getCaptainName140() {
       const el = document.getElementById("repTitle124");
-      return (el && el.textContent) || (typeof x3 !== "undefined" && x3 && x3.captainName) || "Unknown Sailor";
+      return (el && el.textContent) || (typeof x3 !== "undefined" && x3 && x3.captainName) || "Captain";
     }
 
     /* Restore saved 3D sail emblem texture once ship is ready */
@@ -34653,7 +34658,7 @@ window.__b116 = {
       }
       return x3.quest142;
     }
-    function _portDist146(pid) { try { if (typeof curPort !== "undefined" && curPort && curPort.id === pid) return 0; const pt = (typeof PORTS !== "undefined" && PORTS) ? PORTS.find(function (x) { return x.id === pid || (pid === "belleisle" && x.id === "belle"); }) : null; if (!pt || typeof ship === "undefined" || !ship) return 999; const sx = (ship.root && ship.root.position) ? ship.root.position.x : (ship.x || 0); const sz = (ship.root && ship.root.position) ? ship.root.position.z : (ship.z || 0); const px = pt.harbour ? pt.harbour.x : (pt.x || 0); const pz = pt.harbour ? pt.harbour.z : (pt.z || 0); return Math.round(Math.hypot(sx - px, sz - pz)); } catch (e) { return 999; } }
+    const _portDist146 = window._portDist146 = function _portDist146(pid) { try { if (typeof curPort !== "undefined" && curPort && curPort.id === pid) return 0; const pt = (typeof PORTS !== "undefined" && PORTS) ? PORTS.find(function (x) { return x.id === pid || (pid === "belleisle" && x.id === "belle"); }) : null; if (!pt || typeof ship === "undefined" || !ship) return 999; const sx = (ship.root && ship.root.position) ? ship.root.position.x : (ship.x || 0); const sz = (ship.root && ship.root.position) ? ship.root.position.z : (ship.z || 0); const px = pt.harbour ? pt.harbour.x : (pt.x || 0); const pz = pt.harbour ? pt.harbour.z : (pt.z || 0); return Math.round(Math.hypot(sx - px, sz - pz)); } catch (e) { return 999; } }
     function advanceQuest142(choice, opts) {
       const reqTravel = !!(opts && opts.requireTravel);
       const q = getQuest142();
@@ -34672,7 +34677,7 @@ window.__b116 = {
         return { ok: true, stage: 2, done: false, msg: "Red Ledger cleared (" + q.resolution + ")! Deliver the sealed dispatch to Belleisle Governor." };
       }
       if (q.stage === 2) {
-        if (reqTravel) { const dBr = _portDist146("bramble"); if (dBr > 260) { const msg = "Return to Bramble Quay (" + dBr + " yd away) to report to the Governor!"; if (typeof showToast === "function") showToast(msg, 2400); return { ok: false, needTravel: true, target: "Bramble Quay", dist: dBr, stage: 2, done: false, msg: msg }; } }
+        if (reqTravel) { const dBr = window._portDist146("bramble"); if (dBr > 260) { const msg = "Return to Bramble Quay (" + dBr + " yd away) to report to the Governor!"; if (typeof showToast === "function") showToast(msg, 2400); return { ok: false, needTravel: true, target: "Bramble Quay", dist: dBr, stage: 2, done: false, msg: msg }; } }
         q.stage = 3;
         q.done = true;
         q.commendation = "King's Courier";
@@ -34917,7 +34922,8 @@ window.__b116 = {
       }
       return x3.quest143;
     }
-    function advanceQuest143(approach) {
+    function advanceQuest143(approach, opts) {
+      const reqT = !!(opts && opts.requireTravel);
       const q = getQuest143();
       if (q.done) return { ok: true, stage: q.stage, done: true, commendation: q.commendation };
       if (q.stage === 0) {
@@ -34926,6 +34932,7 @@ window.__b116 = {
         return { ok: true, stage: 1, done: false, msg: "Cipher decoded! Sail to San Lorenzo reef to locate the Silver Condor." };
       }
       if (q.stage === 1) {
+        if (reqT && typeof window._portDist146 === "function") { const dS = window._portDist146("salt"); if (dS > 260) { const msg = "Sail to Salt Cay reef first (" + dS + " yd away)!"; if (typeof showToast === "function") showToast(msg, 2200); return { ok: false, needTravel: true, target: "Salt Cay", dist: dS, stage: 1, done: false, msg: msg }; } }
         q.stage = 2;
         q.approach = approach || "night_stealth";
         if (typeof addLog === "function") addLog("Story Ch. 2: Passed Spanish salvage patrol San Mateo (" + q.approach + ").");
@@ -35020,11 +35027,13 @@ window.__b116 = {
           '<button type="button" data-offact="' + o.id + ':praise" style="height:26px;padding:0 8px;font-size:11px;border-radius:6px;background:#1c3629;color:#a7f3d0;border:1px solid #4ade80">⭐ Praise</button>' +
           '</div></div>';
       }).join("");
-      const m = mkModal144("officersModal144", "🗣️ Crew & Officers Quarterdeck", rows || "<p>No officers aboard yet.</p>");
+      const _cTip = window._lastCounsel147 ? ("<div id=\"officerCounsel147\" style=\"padding:8px 10px;border:1px solid #60a5fa;border-radius:8px;background:rgba(96,165,250,.12);margin-bottom:8px;font-size:12px\"><b>Officer Counsel:</b> " + window._lastCounsel147 + "</div>") : "";
+      const m = mkModal144("officersModal144", "🗣️ Crew & Officers Quarterdeck", _cTip + (rows || "<p>No officers aboard yet.</p>"));
       m.querySelectorAll("[data-offact]").forEach(function (b) {
         b.onclick = function () {
           const parts = b.getAttribute("data-offact").split(":");
           if (window.__b143 && window.__b143.talkOfficer) window.__b143.talkOfficer(parts[0], parts[1]);
+          if (parts[1] === "counsel") { const _tips = { boatswain: "Keep 10 planks and sailcloth aboard before a storm or fort assault.", barnaby: "Keep 10 planks and sailcloth aboard before a storm or fort assault.", gunner: "Load Chain Shot to slow fleeing prizes, then Rake across the stern for +35% damage.", elena: "Load Chain Shot to slow fleeing prizes, then Rake across the stern for +35% damage.", navigator: "Hold the Weather Gage and sail on a Broad Reach for maximum speed.", tomas: "Hold the Weather Gage and sail on a Broad Reach for maximum speed.", quartermaster: "Check the live Trade Board before buying — Sugar from Salt Cay to San Lorenzo yields the highest margin.", silas: "Check the live Trade Board before buying — Sugar from Salt Cay to San Lorenzo yields the highest margin." }; window._lastCounsel147 = _tips[parts[0]] || "Watch the wind and keep powder dry, Captain!"; }
           openOfficersModal144();
         };
       });
@@ -35046,7 +35055,7 @@ window.__b116 = {
       const hb = document.getElementById("hearRumBtn144");
       if (hb) hb.onclick = function () { if (window.__b143 && window.__b143.hearTavernRumour) window.__b143.hearTavernRumour(); openRumourModal144(); };
       const rb = document.getElementById("resolveRumBtn144");
-      if (rb) rb.onclick = function () { if (typeof mode !== "undefined" && mode !== "sea") { if (typeof toast === "function") toast("Leave port and sail to sea before resolving this rumour!", "Rumours"); return; } if (window.__b143 && window.__b143.resolveRumourEvent) window.__b143.resolveRumourEvent(); openRumourModal144(); };
+      if (rb) rb.onclick = function () { const _brD147 = typeof window._portDist146 === "function" ? window._portDist146("bramble") : 0; if ((typeof mode !== "undefined" && mode !== "sea") || _brD147 < 120) { if (typeof toast === "function") toast("Sail at least 120 yd out to sea (" + _brD147 + "/120 yd) to reach the sighting!", "Rumours"); return; } if (window.__b143 && window.__b143.resolveRumourEvent) window.__b143.resolveRumourEvent(); openRumourModal144(); };
       return true;
     }
 
@@ -35056,8 +35065,8 @@ window.__b116 = {
       const best = routes[0];
       let body = best ? ('<div style="padding:8px 10px;border-radius:8px;background:rgba(74,222,128,.12);border:1px solid #4ade80;margin-bottom:10px;font-size:12px"><b>Best Route:</b> Buy <b>' + best.good + '</b> at ' + best.from + ' (' + best.buy + 'g) → Sell at ' + best.to + ' (' + best.sell + 'g) = <b>+' + best.profit + 'g/ton</b></div>') : '<div style="margin-bottom:10px;font-size:12px">No profitable arbitrage routes right now.</div>';
       const pList = (typeof PORTS !== "undefined" && Array.isArray(PORTS) && typeof PRICES !== "undefined") ? PORTS.map(function (pt) {
-        const pr = PRICES[pt.id] || {};
-        return { name: pt.name, sugar: pr.sugar ? pr.sugar.buy + "/" + pr.sugar.sell : "-", rum: pr.rum ? pr.rum.buy + "/" + pr.rum.sell : "-", coffee: pr.coffee ? pr.coffee.buy + "/" + pr.coffee.sell : "-", tobacco: pr.tobacco ? pr.tobacco.buy + "/" + pr.tobacco.sell : "-", silk: pr.silk ? pr.silk.buy + "/" + pr.silk.sell : "-" };
+        const _lp = function (gd) { const v = typeof _livePortPrices146 === "function" ? _livePortPrices146(pt, gd) : ((PRICES[pt.id] && PRICES[pt.id][gd]) || null); return v ? (v.buy + "/" + v.sell) : "-"; };
+        return { name: pt.name, sugar: _lp("sugar"), rum: _lp("rum"), coffee: _lp("coffee"), tobacco: _lp("tobacco"), silk: _lp("silk") };
       }) : [];
       body += '<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:#f2d48a;border-bottom:1px solid rgba(255,255,255,.2)"><th align="left">Port (Buy/Sell)</th><th>Sugar</th><th>Rum</th><th>Coffee</th><th>Tobacco</th><th>Silk</th></tr></thead><tbody>';
       pList.forEach(function (pr) {
@@ -35084,19 +35093,24 @@ window.__b116 = {
         '<span>Status: ' + (q2.done ? "✅ Completed (+420g · Master of the Main)" : ("Stage " + (q2.stage || 0) + "/3")) + '</span><br>' +
         (!q2.done ? '<button type="button" id="advQ2Btn144" style="margin-top:6px;height:30px;padding:0 12px;border-radius:7px;background:#f2d48a;color:#1a1208;border:0;font-weight:700">' + ((q2.stage || 0) === 0 ? "Chart Wreck Expedition" : "Advance Stage") + '</button>' : '') +
         '</div>';
-      const q3 = (window.__b145 && window.__b145.getQuest3) ? window.__b145.getQuest3() : { stage: 0, done: false };
+      const _q1Obj = q1.done ? "Completed" : ((q1.stage || 0) === 0 ? "Accept Admiralty dispatch at Bramble Quay" : ((q1.stage || 0) === 1 ? "Sail to Belleisle to deliver the sealed dispatch" : "Return to Bramble Quay to report to the Governor"));
+      const _q2Obj = q2.done ? "Completed" : ((q2.stage || 0) === 0 ? "Begin investigation at Bramble Quay" : ((q2.stage || 0) === 1 ? "Sail to Salt Cay to intercept smuggling ledgers" : "Sail to San Lorenzo to confront the syndicate"));
+      const _q3Obj = ((window.__b145 && window.__b145.getQuest3) ? window.__b145.getQuest3() : { stage: 0, done: false });
+      const _q3Txt = _q3Obj.done ? "Completed" : ((_q3Obj.stage || 0) === 0 ? "Launch Siege of Crown Reef" : ((_q3Obj.stage || 0) === 1 ? "Sail to Salt Cay to break the reef blockade" : "Sail to San Lorenzo for the final fort assault"));
+      body = body.replace("Stage " + (q1.stage || 0) + "/3", "Stage " + (q1.stage || 0) + "/3 — Objective: " + _q1Obj).replace("Stage " + (q2.stage || 0) + "/3", "Stage " + (q2.stage || 0) + "/3 — Objective: " + _q2Obj);
+      const q3 = _q3Obj;
       body += '<div style="padding:10px;border:1px solid rgba(242,212,138,.4);border-radius:8px;margin-top:10px;background:rgba(255,255,255,.03)">' +
         '<b style="color:#f2d48a">Ch. 3: The Siege of Crown Reef</b><br>' +
-        '<span>Status: ' + (q3.done ? "✅ Completed (+650g · Admiral of the Main)" : ("Stage " + (q3.stage || 0) + "/3")) + '</span><br>' +
+        '<span>Status: ' + (q3.done ? "✅ Completed (+650g · Admiral of the Main)" : ("Stage " + (q3.stage || 0) + "/3 — Objective: " + _q3Txt)) + '</span><br>' +
         (!q3.done ? '<button type="button" id="advQ3Btn145" style="margin-top:6px;height:30px;padding:0 12px;border-radius:7px;background:#f2d48a;color:#1a1208;border:0;font-weight:700">' + ((q3.stage || 0) === 0 ? "Launch Reef Siege" : "Advance Stage") + '</button>' : '') +
         '</div>';
       mkModal144("questsModal144", "📜 Story Quest Chain", body);
       const b3 = document.getElementById("advQ3Btn145");
-      if (b3) b3.onclick = function () { if (window.__b145 && window.__b145.advanceQuest3) window.__b145.advanceQuest3(); openQuestsModal144(); };
+      if (b3) b3.onclick = function () { if (window.__b145 && window.__b145.advanceQuest3) window.__b145.advanceQuest3({ requireTravel: true }); openQuestsModal144(); };
       const b1 = document.getElementById("advQ1Btn144");
       if (b1) b1.onclick = function () { if (window.__b142 && window.__b142.advanceQuest) window.__b142.advanceQuest("parley", { requireTravel: true }); openQuestsModal144(); };
       const b2 = document.getElementById("advQ2Btn144");
-      if (b2) b2.onclick = function () { if (window.__b143 && window.__b143.advanceQuest) window.__b143.advanceQuest(); openQuestsModal144(); };
+      if (b2) b2.onclick = function () { if (window.__b143 && window.__b143.advanceQuest) window.__b143.advanceQuest("night_stealth", { requireTravel: true }); openQuestsModal144(); };
       return true;
     }
 
@@ -35236,9 +35250,11 @@ window.__b116 = {
       if (!x3.quest145) x3.quest145 = { id: "crown_reef_145", title: "The Siege of Crown Reef", stage: 0, done: false, rewardGold: 650, titleEarned: "" };
       return x3.quest145;
     }
-    function advanceQuest3_145() {
+    function advanceQuest3_145(opts) {
+      const reqT = !!(opts && opts.requireTravel);
       const q = getQuest3_145();
       if (q.done) return q;
+      if (reqT && (q.stage || 0) === 1 && typeof window._portDist146 === "function") { const dL = window._portDist146("lorenzo"); if (dL > 260) { const msg = "Sail to San Lorenzo / Crown Reef first (" + dL + " yd away)!"; if (typeof showToast === "function") showToast(msg, 2200); return { ok: false, needTravel: true, target: "San Lorenzo", dist: dL, stage: 1, done: false, msg: msg }; } }
       q.stage = (q.stage || 0) + 1;
       const stages = [
         "",
@@ -35259,9 +35275,9 @@ window.__b116 = {
 
     /* 3. Smuggler Contraband Runs (persisted in x3.smuggle145) */
     const SMUGGLE_RUNS_145 = [
-      { id: "cinnamon", name: "Ceylon Cinnamon", cost: 40, payout: 95, risk: 0.25 },
-      { id: "spiced_rum", name: "Black-Market Spiced Rum", cost: 65, payout: 155, risk: 0.35 },
-      { id: "naval_powder", name: "Royal Naval Powder", cost: 110, payout: 260, risk: 0.45 }
+      { id: "cinnamon", name: "Ceylon Cinnamon", cost: 40, payout: 95, risk: 0.25, dest: "belle", destName: "Belleisle" },
+      { id: "spiced_rum", name: "Black-Market Spiced Rum", cost: 65, payout: 155, risk: 0.35, dest: "salt", destName: "Salt Cay" },
+      { id: "naval_powder", name: "Royal Naval Powder", cost: 110, payout: 260, risk: 0.45, dest: "lorenzo", destName: "San Lorenzo" }
     ];
     function runSmuggle145(runId, opts) {
       const run = SMUGGLE_RUNS_145.find(function (r) { return r.id === runId; }) || SMUGGLE_RUNS_145[0];
@@ -35280,16 +35296,17 @@ window.__b116 = {
           if (typeof ledger !== "undefined" && ledger) ledger.gold -= run.cost;
           const sx = (typeof ship !== "undefined" && ship && ship.root) ? ship.root.position.x : 0;
           const sz = (typeof ship !== "undefined" && ship && ship.root) ? ship.root.position.z : 0;
-          x3.activeSmuggle146 = { id: run.id, startX: sx, startZ: sz, day: curDay };
-          try { writeSave(); toast("Loaded " + run.name + " (-" + run.cost + "g). Sail 180 yd out to deliver!", "Smugglers"); } catch (e) {}
+          x3.activeSmuggle146 = { id: run.id, dest: run.dest || "belle", destName: run.destName || "Belleisle", startX: sx, startZ: sz, day: curDay };
+          try { writeSave(); toast("Loaded " + run.name + " (-" + run.cost + "g). Dock at " + (run.destName || "Belleisle") + " to deliver!", "Smugglers"); } catch (e) {}
           return { ok: true, phase: "loaded", run: run };
         }
-        const sx2 = (typeof ship !== "undefined" && ship && ship.root) ? ship.root.position.x : 0;
-        const sz2 = (typeof ship !== "undefined" && ship && ship.root) ? ship.root.position.z : 0;
-        const moved = Math.round(Math.hypot(sx2 - x3.activeSmuggle146.startX, sz2 - x3.activeSmuggle146.startZ));
-        if (moved < 180 && !(opts && opts.forceTest)) {
-          try { toast("Sail 180 yd from dock to deliver " + run.name + " (" + moved + "/180 yd).", "Smugglers"); } catch (e) {}
-          return { ok: false, why: "need_travel", moved: moved };
+        const _smDest = x3.activeSmuggle146.dest || run.dest || "belle";
+        const _smName = x3.activeSmuggle146.destName || run.destName || "Belleisle";
+        const _atDestDock = (typeof ashorePort !== "undefined" && ashorePort && ashorePort.id === _smDest) || (typeof harbourHere === "function" && harbourHere() && harbourHere().id === _smDest);
+        const _dDest = (typeof window._portDist146 === "function") ? window._portDist146(_smDest) : 9999;
+        if (!_atDestDock && _dDest > 95 && !(opts && opts.forceTest)) {
+          try { toast("Dock at " + _smName + " first (" + _dDest + " yd away) to deliver " + run.name + "!", "Smugglers"); } catch (e) {}
+          return { ok: false, why: "need_dock", dest: _smName, dist: _dDest };
         }
         x3.activeSmuggle146 = null;
         x3.smuggleCool146[run.id] = curDay;
@@ -35325,7 +35342,7 @@ window.__b116 = {
       const list = getBounties145();
       const b = list.find(function (x) { return x.id === id; });
       if (!b || b.claimed) return { ok: false, why: "claimed" };
-      const curSunk = (typeof stats !== "undefined" && stats && typeof stats.sunk === "number") ? stats.sunk : 0;
+      const curSunk = (typeof x3 !== "undefined" && x3 ? ((x3.sunk || 0) + (x3.captures147 || 0)) : 0);
       if (!b.accepted && !(opts && opts.forceTest)) {
         b.accepted = true; b.startSunk = curSunk;
         try { writeSave(); toast("Accepted bounty on " + b.name + "! Sink 1 enemy ship at sea to claim +" + b.reward + "g.", "Bounty"); } catch (e) {}
@@ -35383,7 +35400,7 @@ window.__b116 = {
         }).join("") + '</div>';
       body += '<div><b style="color:#f2d48a">🦁 Master Figureheads (Mounted: ' + curFh + ')</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
         FIGUREHEADS_145.map(function (f) {
-          return '<button type="button" data-fh145="' + f.id + '" style="height:28px;padding:0 9px;border-radius:6px;background:' + (curFh === f.id ? '#f2d48a;color:#1a1208;font-weight:700' : '#1a2d42;color:#e2e8f0') + ';border:1px solid #d4af5c;font-size:11px">' + f.name + ' (' + f.perk + ')</button>';
+          const _ownFh = typeof x3 !== "undefined" && x3 && Array.isArray(x3.ownedFigureheads146) && x3.ownedFigureheads146.indexOf(f.id) >= 0; return '<button type="button" data-fh145="' + f.id + '" style="height:28px;padding:0 9px;border-radius:6px;background:' + (curFh === f.id ? '#f2d48a;color:#1a1208;font-weight:700' : '#1a2d42;color:#e2e8f0') + ';border:1px solid #d4af5c;font-size:11px">' + f.name + ' — ' + (_ownFh ? "Owned" : (f.cost + "g")) + ' (' + f.perk + ')</button>';
         }).join("") + '</div></div>';
       let m = document.getElementById("bountySmuggleModal145");
       if (!m) {
@@ -35425,9 +35442,9 @@ window.__b116 = {
   /* ===== BATCH 146: 2003-ERA BROADSIDE DOCTRINE, CREW SKILL SPECIALTIES & PORT REPUTATION STANDING ===== */
   function initBatch146() {
     const AMMO_TYPES146 = {
-      round: { id: "round", name: "Round Shot", hullMul: 1.0, sailMul: 0.7, crewMul: 0.7, desc: "Balanced iron broadside for hull breaches" },
-      chain: { id: "chain", name: "Chain Shot", hullMul: 0.65, sailMul: 1.45, crewMul: 0.55, desc: "+45% sail shred to cripple fleeing ships" },
-      grape: { id: "grape", name: "Grape Shot", hullMul: 0.55, sailMul: 0.5, crewMul: 1.5, desc: "+50% crew casualties before boarding" }
+      round: { id: "round", name: "Round Shot (Free)", cost: 0, hullMul: 1.0, sailMul: 0.7, crewMul: 0.7, desc: "Free · Balanced iron broadside for hull breaches" },
+      chain: { id: "chain", name: "Chain Shot (2g/volley)", cost: 2, hullMul: 0.65, sailMul: 1.45, crewMul: 0.55, desc: "2g/volley · +45% sail shred to cripple fleeing ships" },
+      grape: { id: "grape", name: "Grape Shot (3g/volley)", cost: 3, hullMul: 0.55, sailMul: 0.5, crewMul: 1.5, desc: "3g/volley · +50% crew casualties within 34 yd" }
     };
     const CREW_META146 = [
       { id: "gunnery", name: "Gunnery", desc: "+6% broadside damage & -5% reload per level" },
@@ -35612,7 +35629,220 @@ window.__b116 = {
     }, 900);
     window.__b146 = { ver: "batch 146", getAmmo: getAmmo146, setAmmo: setAmmo146, calcBroadside: calcBroadside146, getCrewSkills: getCrewSkills146, trainCrewSkill: trainCrewSkill146, getCrewBonuses: getCrewBonuses146, getPortRep: getPortRep146, adjustPortRep: adjustPortRep146, openTacticsModal: openTacticsModal146, openPortRepModal: openPortRepModal146 };
   }
-  initBatch146(); /* b146_knots_init */ setTimeout(function () { const k = document.getElementById("knots46"); if (k && !(k.textContent || "").trim()) k.textContent = "0.0 kt"; }, 120);
+  initBatch146();
+
+  /* ===== BATCH 147: 2003-ERA CONVOY ESCORTS, SHIPYARD HULL-CLASS UPGRADES & 3-PHASE LAND FORT ASSAULT ===== */
+  function initBatch147() {
+    window._bootFreezeUntil147 = performance.now() + 2600;
+    const ESCORTS_147 = [
+      { id: "esc_bel", name: "Royal Mail Convoy to Belleisle", from: "bramble", to: "belle", toName: "Belleisle", reward: 160, rep: 12 },
+      { id: "esc_salt", name: "Salt-Works Supply Brig to Salt Cay", from: "belle", to: "salt", toName: "Salt Cay", reward: 210, rep: 12 },
+      { id: "esc_lor", name: "Governor Treasure Flota to San Lorenzo", from: "salt", to: "lorenzo", toName: "San Lorenzo", reward: 260, rep: 15 }
+    ];
+    const HULL_CLASSES_147 = [
+      { id: "cutter", name: "Cutter", price: 0, hull: 100, guns: 8, cargo: 40, speed: "11.5 kt", desc: "Nimble starter privateer" },
+      { id: "sloop", name: "Bermuda Sloop", price: 320, hull: 125, guns: 12, cargo: 60, speed: "12.0 kt", desc: "+25% hull & +4 broadside guns" },
+      { id: "brig", name: "War Brigantine", price: 680, hull: 160, guns: 16, cargo: 90, speed: "10.8 kt", desc: "+60% hull & heavy twin broadsides" },
+      { id: "frigate", name: "Heavy Frigate", price: 1250, hull: 215, guns: 22, cargo: 130, speed: "10.2 kt", desc: "Line-of-battle cruiser of the Main" }
+    ];
+    const FORT_PORTS_147 = [
+      { id: "bramble", name: "Fort Bramble", walls: 100, garrison: 45 },
+      { id: "belle", name: "Fort Belleisle", walls: 120, garrison: 55 },
+      { id: "salt", name: "Salt Cay Citadel", walls: 110, garrison: 50 },
+      { id: "lorenzo", name: "Castillo San Lorenzo", walls: 140, garrison: 65 }
+    ];
+    function _save147LS() {
+      try { if (typeof x3 !== "undefined" && x3) localStorage.setItem("salt_b147_state", JSON.stringify({ escort147: x3.escort147 || null, ownedHulls147: x3.ownedHulls147 || ["cutter"], fortAssault147: x3.fortAssault147 || null })); } catch (e) {}
+    }
+    function ensure147() {
+      if (typeof x3 === "undefined" || !x3) return;
+      if (!x3._b147Hydrated) {
+        x3._b147Hydrated = 1;
+        try {
+          const raw = localStorage.getItem("salt_b147_state");
+          if (raw) {
+            const d = JSON.parse(raw);
+            if (d.escort147 && !x3.escort147) x3.escort147 = d.escort147;
+            if (Array.isArray(d.ownedHulls147) && !x3.ownedHulls147) x3.ownedHulls147 = d.ownedHulls147;
+            if (d.fortAssault147 && !x3.fortAssault147) x3.fortAssault147 = d.fortAssault147;
+          }
+        } catch (e) {}
+      }
+      if (!Array.isArray(x3.ownedHulls147) || !x3.ownedHulls147.length) x3.ownedHulls147 = ["cutter"];
+    }
+    function _distToPort147(pid) {
+      try {
+        if (typeof curPort !== "undefined" && curPort && (curPort.id === pid || (pid === "belleisle" && curPort.id === "belle"))) return 0;
+        const pt = (typeof PORTS !== "undefined" && PORTS) ? PORTS.find(function (x) { return x.id === pid || (pid === "belleisle" && x.id === "belle"); }) : null;
+        if (!pt || typeof ship === "undefined" || !ship) return 999;
+        const sx = (ship.root && ship.root.position) ? ship.root.position.x : (ship.x || 0);
+        const sz = (ship.root && ship.root.position) ? ship.root.position.z : (ship.z || 0);
+        const px = pt.harbour ? pt.harbour.x : (pt.x || 0);
+        const pz = pt.harbour ? pt.harbour.z : (pt.z || 0);
+        return Math.round(Math.hypot(sx - px, sz - pz));
+      } catch (e) { return 999; }
+    }
+    function getEscorts147() { ensure147(); return { active: (typeof x3 !== "undefined" && x3 && x3.escort147) || null, available: ESCORTS_147 }; }
+    function acceptEscort147(id) {
+      ensure147();
+      const c = ESCORTS_147.find(function (e) { return e.id === id; }) || ESCORTS_147[0];
+      if (typeof x3 !== "undefined" && x3) x3.escort147 = Object.assign({ accepted: true, done: false }, c);
+      if (typeof addLog === "function") addLog("Convoy Escort: Accepted " + c.name + " (deliver to " + c.toName + " for +" + c.reward + "g).");
+      if (typeof showToast === "function") showToast("Escort accepted: Sail to " + c.toName + "!", 2000);
+      _save147LS(); if (typeof writeSave === "function") try { writeSave(); } catch (e) {}
+      return { ok: true, escort: x3.escort147 };
+    }
+    function completeEscort147(opts) {
+      ensure147();
+      const e = (typeof x3 !== "undefined" && x3) ? x3.escort147 : null;
+      if (!e || e.done) return { ok: false, why: "no_active_escort" };
+      const d = _distToPort147(e.to);
+      if (d > 260 && !(opts && opts.forceTest)) {
+        const msg = "Escort convoy to " + e.toName + " first (" + d + " yd away)!";
+        if (typeof showToast === "function") showToast(msg, 2200);
+        return { ok: false, why: "need_travel", target: e.toName, dist: d, msg: msg };
+      }
+      if (typeof ledger !== "undefined" && ledger) ledger.gold = (ledger.gold || 0) + e.reward;
+      if (window.__b146 && window.__b146.adjustPortRep) window.__b146.adjustPortRep(e.to === "belle" ? "belleisle" : e.to, e.rep, 0);
+      x3.escort147 = null;
+      if (typeof addLog === "function") addLog("Convoy Escort Complete: " + e.name + " safely berthed at " + e.toName + "! +" + e.reward + "g & +" + e.rep + " Port Standing.");
+      if (typeof showToast === "function") showToast("Convoy delivered! +" + e.reward + "g", 2200);
+      _save147LS(); if (typeof writeSave === "function") try { writeSave(); } catch (err) {}
+      return { ok: true, reward: e.reward, toName: e.toName };
+    }
+    function getHullClasses147() {
+      ensure147();
+      const owned = (typeof x3 !== "undefined" && x3 && Array.isArray(x3.ownedHulls147)) ? x3.ownedHulls147 : ["cutter"];
+      const cur = (typeof playerHull !== "undefined" && playerHull && playerHull.id) ? playerHull.id : "cutter";
+      return HULL_CLASSES_147.map(function (h) { return Object.assign({ owned: owned.indexOf(h.id) >= 0, equipped: cur === h.id }, h); });
+    }
+    function buyHullClass147(id) {
+      ensure147();
+      const h = HULL_CLASSES_147.find(function (x) { return x.id === id; });
+      if (!h) return { ok: false, why: "unknown_hull" };
+      const owned = x3.ownedHulls147;
+      let paid = 0;
+      if (owned.indexOf(h.id) < 0) {
+        const disc = (window.__b146 && window.__b146.getPortRep) ? (window.__b146.getPortRep("bramble").yardDisc || 0) : 0;
+        const finalPrice = Math.round(h.price * (1 - disc / 100));
+        if (typeof ledger !== "undefined" && ledger && (ledger.gold || 0) < finalPrice) {
+          if (typeof showToast === "function") showToast("Need " + finalPrice + "g to commission " + h.name + ".", 2000);
+          return { ok: false, why: "need_gold", price: finalPrice };
+        }
+        if (typeof ledger !== "undefined" && ledger) ledger.gold -= finalPrice;
+        paid = finalPrice;
+        owned.push(h.id);
+      }
+      if (typeof mountPlayerHull === "function") { try { mountPlayerHull(h.id, h.name, false); } catch (eM) {} }
+      if (typeof ship !== "undefined" && ship) { ship.hullMax = h.hull; ship.hull = h.hull; }
+      if (typeof x3 !== "undefined" && x3) x3.shipKind = h.id;
+      if (typeof addLog === "function") addLog("Shipyard: Commissioned " + h.name + (paid ? (" (-" + paid + "g)") : " (from drydock)") + ".");
+      if (typeof showToast === "function") showToast("Commanding " + h.name + "!", 2000);
+      _save147LS(); if (typeof writeSave === "function") try { writeSave(); } catch (e) {}
+      return { ok: true, hull: h, paid: paid };
+    }
+    function startFortAssault147(portId) {
+      ensure147();
+      const fp = FORT_PORTS_147.find(function (f) { return f.id === portId || (portId === "belleisle" && f.id === "belle"); }) || FORT_PORTS_147[1];
+      x3.fortAssault147 = { portId: fp.id, name: fp.name, phase: 1, walls: fp.walls, maxWalls: fp.walls, garrison: fp.garrison, maxGarrison: fp.garrison, captured: false };
+      if (typeof addLog === "function") addLog("Fort Assault: Commenced sea bombardment of " + fp.name + "!");
+      _save147LS(); if (typeof writeSave === "function") try { writeSave(); } catch (e) {}
+      return { ok: true, assault: x3.fortAssault147 };
+    }
+    function stepFortAssault147() {
+      ensure147();
+      const a = x3.fortAssault147;
+      if (!a || a.captured) return { ok: false, why: "no_assault" };
+      const bon = (window.__b146 && window.__b146.getCrewBonuses) ? window.__b146.getCrewBonuses() : { broadsideMul: 1, boardingMul: 1 };
+      if (a.phase === 1) {
+        const dmg = Math.round(a.maxWalls * 0.6 * bon.broadsideMul);
+        a.walls = Math.max(0, a.walls - dmg);
+        if (a.walls <= a.maxWalls * 0.45) a.phase = 2;
+        _save147LS(); return { ok: true, phase: a.phase, msg: "Broadside salvo breached bastions (-" + dmg + " wall integrity)!", assault: a };
+      }
+      if (a.phase === 2) {
+        const losses = Math.round(a.maxGarrison * 0.65 * bon.boardingMul);
+        a.garrison = Math.max(0, a.garrison - losses);
+        if (a.garrison <= a.maxGarrison * 0.4) a.phase = 3;
+        _save147LS(); return { ok: true, phase: a.phase, msg: "Landing party stormed the courtyard (-" + losses + " defenders)!", assault: a };
+      }
+      a.walls = 0; a.garrison = 0; a.captured = true;
+      if (typeof x3 !== "undefined" && x3) {
+        if (!x3.colonies143) x3.colonies143 = { bramble: "crown", belle: "crown", salt: "brethren", lorenzo: "spain" };
+        x3.colonies143[a.portId] = "player";
+      }
+      if (typeof ledger !== "undefined" && ledger) ledger.gold = (ledger.gold || 0) + 300;
+      if (window.__b146 && window.__b146.adjustPortRep) window.__b146.adjustPortRep(a.portId === "belle" ? "belleisle" : a.portId, 20, 0);
+      if (typeof addLog === "function") addLog("Fort Captured: " + a.name + " now flies your colours! +300g war chest & +20 Port Standing.");
+      if (typeof showToast === "function") showToast(a.name + " captured! +300g", 2400);
+      _save147LS(); if (typeof writeSave === "function") try { writeSave(); } catch (e) {}
+      return { ok: true, captured: true, reward: 300, assault: a };
+    }
+    function _mk147Modal(id, title, bodyHtml) {
+      let m = document.getElementById(id);
+      if (!m) { m = document.createElement("div"); m.id = id; m.style.cssText = "position:fixed;inset:0;z-index:128;display:flex;align-items:center;justify-content:center;background:rgba(4,12,22,.8);padding:12px"; document.body.appendChild(m); }
+      m.innerHTML = "<div style=\"width:min(540px,95vw);max-height:86vh;overflow-y:auto;background:#0e1c2c;border:1px solid #d4a84f;border-radius:12px;padding:14px;color:#f6f0e2;font-family:system-ui,sans-serif\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px\"><h3 style=\"margin:0;color:#f2d48a\">" + title + "</h3><button type=\"button\" data-close147=\"" + id + "\" style=\"height:30px;padding:0 12px;border-radius:6px;background:#2a1b1b;color:#fecaca;border:1px solid #f87171;cursor:pointer\">Close</button></div>" + bodyHtml + "</div>";
+      m.style.display = "flex";
+      const c = m.querySelector("[data-close147]"); if (c) c.onclick = function () { m.style.display = "none"; };
+      return m;
+    }
+    function openEscortModal147() {
+      const st = getEscorts147();
+      let body = "";
+      if (st.active) {
+        const d = _distToPort147(st.active.to);
+        body += "<div style=\"padding:10px;border:1px solid #f2d48a;border-radius:8px;margin-bottom:10px;background:rgba(242,212,138,.08)\"><b>Active Contract:</b> " + st.active.name + "<br><span style=\"font-size:12px\">Destination: " + st.active.toName + " (" + d + " yd away) · Pay: +" + st.active.reward + "g &amp; +" + st.active.rep + " Rep</span><br><button type=\"button\" id=\"compEsc147\" style=\"margin-top:8px;height:30px;padding:0 12px;border-radius:6px;background:#1c3629;color:#a7f3d0;border:1px solid #4ade80;cursor:pointer\">Deliver Convoy at " + st.active.toName + "</button></div>";
+      }
+      body += st.available.map(function (c) {
+        return "<div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid rgba(255,255,255,.15);border-radius:8px;margin-bottom:6px\"><div><b>" + c.name + "</b><br><span style=\"font-size:11px;opacity:.85\">Destination: " + c.toName + " · +" + c.reward + "g &amp; +" + c.rep + " Rep</span></div><button type=\"button\" data-acc-esc147=\"" + c.id + "\" style=\"height:28px;padding:0 10px;border-radius:6px;background:#1e3a52;color:#f2d48a;border:1px solid #d4a84f;font-size:11px;cursor:pointer\">Accept</button></div>";
+      }).join("");
+      const m = _mk147Modal("escortModal147", "Governor Convoy Escort Contracts", body);
+      const cb = document.getElementById("compEsc147"); if (cb) cb.onclick = function () { completeEscort147(); openEscortModal147(); };
+      m.querySelectorAll("[data-acc-esc147]").forEach(function (b) { b.onclick = function () { acceptEscort147(b.getAttribute("data-acc-esc147")); openEscortModal147(); }; });
+    }
+    function openShipClassModal147() {
+      const list = getHullClasses147();
+      const gld = (typeof ledger !== "undefined" && ledger) ? ledger.gold : 0;
+      const body = "<div style=\"font-size:12px;opacity:.85;margin-bottom:8px\">Treasury: <b>" + gld + "g</b> · Commission larger vessels as your career grows.</div>" + list.map(function (h) {
+        const lbl = h.equipped ? "Active Flagship" : (h.owned ? "Command Vessel" : ("Buy " + h.price + "g"));
+        return "<div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid " + (h.equipped ? "#f2d48a" : "rgba(255,255,255,.15)") + ";border-radius:8px;margin-bottom:6px\"><div><b>" + h.name + "</b> · Hull " + h.hull + " · " + h.guns + " Guns · " + h.cargo + " Hold · " + h.speed + "<br><span style=\"font-size:11px;opacity:.85\">" + h.desc + "</span></div><button type=\"button\" data-buy-hull147=\"" + h.id + "\" " + (h.equipped ? "disabled" : "") + " style=\"height:28px;padding:0 10px;border-radius:6px;background:" + (h.equipped ? "#2c3a4a" : "#1e3a52") + ";color:#f2d48a;border:1px solid #d4a84f;font-size:11px;cursor:pointer\">" + lbl + "</button></div>";
+      }).join("");
+      const m = _mk147Modal("shipyardClassModal147", "Shipwright Hull-Class Yard", body);
+      m.querySelectorAll("[data-buy-hull147]").forEach(function (b) { b.onclick = function () { buyHullClass147(b.getAttribute("data-buy-hull147")); openShipClassModal147(); }; });
+    }
+    function openFortAssaultModal147() {
+      ensure147();
+      const a = (typeof x3 !== "undefined" && x3) ? x3.fortAssault147 : null;
+      let body = "";
+      if (a && !a.captured) {
+        const pNames = ["", "Phase 1/3: Sea Bombardment", "Phase 2/3: Landing Party Breach", "Phase 3/3: Garrison Commander Duel"];
+        body += "<div style=\"padding:10px;border:1px solid #f87171;border-radius:8px;margin-bottom:10px;background:rgba(248,113,113,.08)\"><b>" + a.name + "</b> — " + pNames[a.phase] + "<br><span style=\"font-size:12px\">Bastion Walls: " + a.walls + "/" + a.maxWalls + " · Garrison: " + a.garrison + "/" + a.maxGarrison + "</span><br><button type=\"button\" id=\"stepFort147\" style=\"margin-top:8px;height:30px;padding:0 12px;border-radius:6px;background:#7f1d1d;color:#fecaca;border:1px solid #f87171;cursor:pointer;font-weight:700\">Execute " + pNames[a.phase] + "</button></div>";
+      }
+      body += FORT_PORTS_147.map(function (fp) {
+        const owned = typeof x3 !== "undefined" && x3 && x3.colonies143 && x3.colonies143[fp.id] === "player";
+        return "<div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid rgba(255,255,255,.15);border-radius:8px;margin-bottom:6px\"><div><b>" + fp.name + "</b> · Walls " + fp.walls + " · Garrison " + fp.garrison + "</div>" + (owned ? "<span style=\"color:#4ade80;font-size:11px;font-weight:700\">Player Colony</span>" : "<button type=\"button\" data-assault147=\"" + fp.id + "\" style=\"height:28px;padding:0 10px;border-radius:6px;background:#4a1d1d;color:#fecaca;border:1px solid #f87171;font-size:11px;cursor:pointer\">Assault Fort</button>") + "</div>";
+      }).join("");
+      const m = _mk147Modal("fortAssaultModal147", "Land Fort Assault Operations", body);
+      const sb = document.getElementById("stepFort147"); if (sb) sb.onclick = function () { stepFortAssault147(); openFortAssaultModal147(); };
+      m.querySelectorAll("[data-assault147]").forEach(function (b) { b.onclick = function () { startFortAssault147(b.getAttribute("data-assault147")); openFortAssaultModal147(); }; });
+    }
+    setInterval(function () {
+      try {
+        const cab = document.getElementById("cabinpanel110") || document.getElementById("hub111");
+        if (cab && cab.style.display !== "none" && !document.getElementById("cabEscort147")) {
+          const anchor = cab.querySelector("#cabTactics146") || cab.querySelector("#cabQuests144") || cab.querySelector("button");
+          if (anchor && anchor.parentElement) {
+            const mk = function (id, txt, bg, col, brd, fn) { const b = document.createElement("button"); b.type = "button"; b.id = id; b.textContent = txt; b.style.cssText = "height:32px;padding:0 10px;border-radius:8px;background:" + bg + ";color:" + col + ";border:1px solid " + brd + ";font-size:12px;cursor:pointer;margin:4px 4px 0 0"; b.onclick = fn; anchor.parentElement.appendChild(b); };
+            mk("cabEscort147", "Convoy Escorts", "#1e3a52", "#f2d48a", "#d4a84f", openEscortModal147);
+            mk("cabShipClass147", "Ship Classes", "#2a2414", "#f2d48a", "#d4a84f", openShipClassModal147);
+            mk("cabFortAssault147", "Fort Assault", "#4a1d1d", "#fecaca", "#f87171", openFortAssaultModal147);
+          }
+        }
+      } catch (eC147) {}
+    }, 900);
+    window.__b147 = { ver: "batch 147", getEscorts: getEscorts147, acceptEscort: acceptEscort147, completeEscort: completeEscort147, getHullClasses: getHullClasses147, buyHullClass: buyHullClass147, startFortAssault: startFortAssault147, stepFortAssault: stepFortAssault147, openEscortModal: openEscortModal147, openShipClassModal: openShipClassModal147, openFortAssaultModal: openFortAssaultModal147 };
+  }
+  initBatch147(); /* b146_knots_init */ setTimeout(function () { const k = document.getElementById("knots46"); if (k && !(k.textContent || "").trim()) k.textContent = "0.0 kt"; }, 120);
 
 
 
